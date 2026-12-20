@@ -7,3 +7,4 @@ artifacts\meeting_smoke\runs\lr_5e-05\vocab.txt
 *.safetensors
 *.pt
 *.bin
+.pytest_cache/
