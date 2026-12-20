@@ -1,0 +1,1145 @@
+{
+ "labels": [
+  "OTHER",
+  "FACT",
+  "LEGAL_REFERENCE",
+  "LEGAL_INTERPRETATION",
+  "DOCUMENT_STATUS",
+  "ACTION_ITEM",
+  "DECISION",
+  "RECOMMENDATION",
+  "OPEN_QUESTION",
+  "RISK",
+  "SCHEDULED_EVENT",
+  "DEADLINE"
+ ],
+ "context_rule": {
+  "left_chars": 350,
+  "right_chars": 150,
+  "format": "left [[ speaker: span ]] right"
+ },
+ "architecture": "distilbert-base-uncased",
+ "chosen_lr": 5e-05,
+ "lr_search_on_dev": {
+  "5e-05": {
+   "dev_macro_f1": 0.010385756676557863,
+   "best_epoch": 1,
+   "dir": "artifacts\\meeting_smoke\\runs\\lr_5e-05"
+  }
+ },
+ "n_spans": {
+  "train": 330,
+  "dev": 316,
+  "public_eval": 337
+ },
+ "initial_random_head": {
+  "dev": {
+   "macro_f1": 0.024252864711756656,
+   "accuracy": 0.07278481012658228,
+   "per_class": [
+    {
+     "label": "OTHER",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 21,
+     "predicted": 0
+    },
+    {
+     "label": "FACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 33,
+     "predicted": 0
+    },
+    {
+     "label": "LEGAL_REFERENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 17,
+     "predicted": 0
+    },
+    {
+     "label": "LEGAL_INTERPRETATION",
+     "precision": 0.04285714285714286,
+     "recall": 0.35294117647058826,
+     "f1": 0.07643312101910828,
+     "support": 17,
+     "predicted": 140
+    },
+    {
+     "label": "DOCUMENT_STATUS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 16,
+     "predicted": 0
+    },
+    {
+     "label": "ACTION_ITEM",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 44,
+     "predicted": 0
+    },
+    {
+     "label": "DECISION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 35,
+     "predicted": 0
+    },
+    {
+     "label": "RECOMMENDATION",
+     "precision": 0.1,
+     "recall": 0.027777777777777776,
+     "f1": 0.043478260869565216,
+     "support": 36,
+     "predicted": 10
+    },
+    {
+     "label": "OPEN_QUESTION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 35,
+     "predicted": 0
+    },
+    {
+     "label": "RISK",
+     "precision": 0.0963855421686747,
+     "recall": 0.7619047619047619,
+     "f1": 0.1711229946524064,
+     "support": 21,
+     "predicted": 166
+    },
+    {
+     "label": "SCHEDULED_EVENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 17,
+     "predicted": 0
+    },
+    {
+     "label": "DEADLINE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 24,
+     "predicted": 0
+    }
+   ],
+   "confusion_matrix_rows_gold_cols_pred": [
+    [
+     0,
+     0,
+     0,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     10,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     20,
+     0,
+     0,
+     0,
+     3,
+     0,
+     10,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0,
+     1,
+     0,
+     9,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     11,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     9,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     16,
+     0,
+     0,
+     0,
+     0,
+     0,
+     28,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     13,
+     0,
+     0,
+     0,
+     1,
+     0,
+     21,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     1,
+     0,
+     23,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     18,
+     0,
+     0,
+     0,
+     3,
+     0,
+     14,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     11,
+     0,
+     0,
+     0,
+     1,
+     0,
+     5,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0
+    ]
+   ]
+  },
+  "public_eval": {
+   "macro_f1": 0.011482720178372353,
+   "accuracy": 0.03560830860534125,
+   "per_class": [
+    {
+     "label": "OTHER",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 34,
+     "predicted": 0
+    },
+    {
+     "label": "FACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 41,
+     "predicted": 0
+    },
+    {
+     "label": "LEGAL_REFERENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 16,
+     "predicted": 0
+    },
+    {
+     "label": "LEGAL_INTERPRETATION",
+     "precision": 0.03225806451612903,
+     "recall": 0.5384615384615384,
+     "f1": 0.06086956521739131,
+     "support": 13,
+     "predicted": 217
+    },
+    {
+     "label": "DOCUMENT_STATUS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 16,
+     "predicted": 0
+    },
+    {
+     "label": "ACTION_ITEM",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58,
+     "predicted": 0
+    },
+    {
+     "label": "DECISION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 37,
+     "predicted": 0
+    },
+    {
+     "label": "RECOMMENDATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 45,
+     "predicted": 4
+    },
+    {
+     "label": "OPEN_QUESTION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 24,
+     "predicted": 0
+    },
+    {
+     "label": "RISK",
+     "precision": 0.04310344827586207,
+     "recall": 0.35714285714285715,
+     "f1": 0.07692307692307693,
+     "support": 14,
+     "predicted": 116
+    },
+    {
+     "label": "SCHEDULED_EVENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 16,
+     "predicted": 0
+    },
+    {
+     "label": "DEADLINE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 23,
+     "predicted": 0
+    }
+   ],
+   "confusion_matrix_rows_gold_cols_pred": [
+    [
+     0,
+     0,
+     0,
+     23,
+     0,
+     0,
+     0,
+     1,
+     0,
+     10,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     30,
+     0,
+     0,
+     0,
+     0,
+     0,
+     11,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     31,
+     0,
+     0,
+     0,
+     0,
+     0,
+     27,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     22,
+     0,
+     0,
+     0,
+     0,
+     0,
+     15,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     30,
+     0,
+     0,
+     0,
+     0,
+     0,
+     15,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     17,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     9,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     17,
+     0,
+     0,
+     0,
+     1,
+     0,
+     5,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "fine_tuned": {
+  "dev": {
+   "macro_f1": 0.010385756676557863,
+   "accuracy": 0.06645569620253164,
+   "per_class": [
+    {
+     "label": "OTHER",
+     "precision": 0.06645569620253164,
+     "recall": 1.0,
+     "f1": 0.12462908011869436,
+     "support": 21,
+     "predicted": 316
+    },
+    {
+     "label": "FACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 33,
+     "predicted": 0
+    },
+    {
+     "label": "LEGAL_REFERENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 17,
+     "predicted": 0
+    },
+    {
+     "label": "LEGAL_INTERPRETATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 17,
+     "predicted": 0
+    },
+    {
+     "label": "DOCUMENT_STATUS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 16,
+     "predicted": 0
+    },
+    {
+     "label": "ACTION_ITEM",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 44,
+     "predicted": 0
+    },
+    {
+     "label": "DECISION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 35,
+     "predicted": 0
+    },
+    {
+     "label": "RECOMMENDATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 36,
+     "predicted": 0
+    },
+    {
+     "label": "OPEN_QUESTION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 35,
+     "predicted": 0
+    },
+    {
+     "label": "RISK",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 21,
+     "predicted": 0
+    },
+    {
+     "label": "SCHEDULED_EVENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 17,
+     "predicted": 0
+    },
+    {
+     "label": "DEADLINE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 24,
+     "predicted": 0
+    }
+   ],
+   "confusion_matrix_rows_gold_cols_pred": [
+    [
+     21,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     33,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     16,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     44,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     35,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     36,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     35,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     21,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     24,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "public_eval": {
+   "macro_f1": 0.02763563057973904,
+   "accuracy": 0.10979228486646884,
+   "per_class": [
+    {
+     "label": "OTHER",
+     "precision": 0.1021021021021021,
+     "recall": 1.0,
+     "f1": 0.18528610354223432,
+     "support": 34,
+     "predicted": 333
+    },
+    {
+     "label": "FACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 41,
+     "predicted": 0
+    },
+    {
+     "label": "LEGAL_REFERENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 16,
+     "predicted": 0
+    },
+    {
+     "label": "LEGAL_INTERPRETATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 13,
+     "predicted": 0
+    },
+    {
+     "label": "DOCUMENT_STATUS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 16,
+     "predicted": 0
+    },
+    {
+     "label": "ACTION_ITEM",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58,
+     "predicted": 0
+    },
+    {
+     "label": "DECISION",
+     "precision": 0.75,
+     "recall": 0.08108108108108109,
+     "f1": 0.14634146341463414,
+     "support": 37,
+     "predicted": 4
+    },
+    {
+     "label": "RECOMMENDATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 45,
+     "predicted": 0
+    },
+    {
+     "label": "OPEN_QUESTION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 24,
+     "predicted": 0
+    },
+    {
+     "label": "RISK",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 14,
+     "predicted": 0
+    },
+    {
+     "label": "SCHEDULED_EVENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 16,
+     "predicted": 0
+    },
+    {
+     "label": "DEADLINE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 23,
+     "predicted": 0
+    }
+   ],
+   "confusion_matrix_rows_gold_cols_pred": [
+    [
+     34,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     41,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     16,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     13,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     16,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     58,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     34,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     45,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     23,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     14,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     16,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     23,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "run": {
+  "args": {
+   "model": "distilbert-base-uncased",
+   "epochs": 1,
+   "lrs": "5e-5",
+   "batch": 16,
+   "max_len": 192,
+   "patience": 2,
+   "seed": 42,
+   "limit_meetings": 6,
+   "out": "artifacts/meeting_smoke"
+  },
+  "device": "cpu",
+  "torch": "2.11.0+cpu",
+  "transformers": "4.46.3",
+  "python": "3.11.9",
+  "machine": "Windows-10-10.0.26300-SP0"
+ }
+}

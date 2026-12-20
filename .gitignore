@@ -4,7 +4,6 @@ artifacts\meeting_smoke\runs\lr_5e-05\vocab.txt
 artifacts\meeting_smoke\model\model.safetensors
 
 artifacts\meeting_smoke\runs\lr_5e-05\vocab.txt
-artifacts/
 *.safetensors
 *.pt
 *.bin
