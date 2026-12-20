@@ -1,0 +1,20 @@
+# Core (Task 1, 5)
+pymupdf>=1.24
+pytesseract>=0.3.10
+Pillow>=10.0
+numpy>=1.26
+scikit-learn>=1.4
+pytest>=8.0
+# Task 4 (meeting role classifier) + Task 3 (reranker) + Task 2 (dense search)
+torch>=2.2
+transformers>=4.40
+sentence-transformers>=3.0
+accelerate>=0.30
+rank-bm25>=0.2.2
+networkx>=3.2
+# App
+streamlit>=1.36
+# System packages (not pip): tesseract-ocr, tesseract-ocr-hin (Hindi OCR)
+#   Ubuntu/Debian: sudo apt install tesseract-ocr tesseract-ocr-hin
+#   macOS:         brew install tesseract tesseract-lang
+#   Windows:       installer from UB-Mannheim + tick "Hindi" language data
