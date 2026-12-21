@@ -1,0 +1,25 @@
+{
+ "dense_backend": "st:sentence-transformers/all-MiniLM-L6-v2",
+ "created": "2026-12-21T09:04:38",
+ "dry_run_unchecked_labels": false,
+ "preferred": "pointwise",
+ "models": {
+  "pointwise": {
+   "file": "reranker_pointwise.json",
+   "sha256": "ae9b3569d2bd3f80bc899150a5d80bed5aac4d6c23a3e10cbf4db1ceeeccc38e",
+   "l2": 100.0,
+   "final_loss": 0.6033519353808634,
+   "iterations": 7,
+   "converged": true
+  },
+  "pairwise": {
+   "file": "reranker_pairwise.json",
+   "sha256": "62a07a5b8be6d0e7fbe318dbd77cd8e9c5684fe4ad00bbbfe160ab20e3208286",
+   "l2": 100.0,
+   "final_loss": 0.6440728996194494,
+   "iterations": 4,
+   "converged": true
+  }
+ },
+ "dataset_sha256": "dceb4fb34f250600ed7a20f52d8828f1f886c778d7ed6bff838bb896fd2e9034"
+}

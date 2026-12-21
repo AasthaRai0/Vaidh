@@ -1,0 +1,26 @@
+{
+ "preferred_configuration": "pointwise",
+ "rule": "highest validation mean MRR@5, then pairwise accuracy; tie -> pointwise",
+ "chosen": {
+  "pointwise": {
+   "l2": 100.0,
+   "val_mrr@5": 0.7666666666666666,
+   "val_recall@5": 1.0,
+   "val_pairwise_acc": 0.7241379310344828
+  },
+  "pairwise": {
+   "l2": 100.0,
+   "val_mrr@5": 0.7666666666666666,
+   "val_recall@5": 1.0,
+   "val_pairwise_acc": 0.7241379310344828
+  }
+ },
+ "validation_questions": [
+  "V1",
+  "V2",
+  "V3",
+  "V4",
+  "V5"
+ ],
+ "validation_is_small": "5 questions - differences below ~0.1 MRR are noise"
+}

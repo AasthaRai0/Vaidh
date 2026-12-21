@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "errors": [],
+ "requirement_gaps": [],
+ "stats": {
+  "rows": 83,
+  "questions": 16,
+  "train_questions": 11,
+  "validation_questions": 5,
+  "train_families": 6,
+  "validation_families": 3,
+  "relevant_rows": 25,
+  "irrelevant_rows": 58,
+  "hard_negatives": 44,
+  "checked_rows": 83
+ },
+ "data_file": "reranker_pairs.jsonl",
+ "checking_method": "AI-suggested labels; each row's passage read in context by the student via scripts/task3_review.py (row.checked, review_action, checked_at recorded)",
+ "families_train": [
+  "family-24c10e53ca5af7af",
+  "family-5051b78ed81fd246",
+  "family-76883bf2854a2208",
+  "family-a330c08ff684ecce",
+  "family-ab22d093a3039d74",
+  "family-e7d1d0aa129a7da1"
+ ],
+ "families_validation": [
+  "family-3fb66a970bd0bedb",
+  "family-7924c3e82fdc2b42",
+  "family-8d7e404719b57e7b"
+ ]
+}

@@ -8,3 +8,4 @@ artifacts\meeting_smoke\runs\lr_5e-05\vocab.txt
 *.pt
 *.bin
 .pytest_cache/
+__pycache__/

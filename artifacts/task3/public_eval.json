@@ -1,0 +1,472 @@
+{
+ "preferred_by_validation": "pointwise",
+ "dense_backend": "st:sentence-transformers/all-MiniLM-L6-v2",
+ "pool": "Hybrid top-20, filters on, graph off",
+ "matching_rule": "same as Task 2 (>=50% overlap of shorter span; 25% sensitivity column)",
+ "summary": {
+  "hybrid_original": {
+   "mean_recall@5": 0.6,
+   "mean_mrr@5": 0.41666666666666663,
+   "mean_recall@5_sens25": 0.8,
+   "mean_mrr@5_sens25": 0.5533333333333333
+  },
+  "pointwise": {
+   "mean_recall@5": 0.5,
+   "mean_mrr@5": 0.42000000000000004,
+   "mean_recall@5_sens25": 0.8,
+   "mean_mrr@5_sens25": 0.62
+  },
+  "pairwise": {
+   "mean_recall@5": 0.5,
+   "mean_mrr@5": 0.42000000000000004,
+   "mean_recall@5_sens25": 0.8,
+   "mean_mrr@5_sens25": 0.6033333333333333
+  }
+ },
+ "per_question": [
+  {
+   "query_id": "Q01",
+   "pool_size": 20,
+   "pool_recall@20": 1.0,
+   "hybrid_original": {
+    "recall@5": 1.0,
+    "mrr@5": 0.3333333333333333,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.3333333333333333,
+    "top5": [
+     "sc-796c056cd27c4167:28837-29862",
+     "sc-26aa2adfaf277f30:7240-8346",
+     "sc-796c056cd27c4167:23483-24737",
+     "sc-796c056cd27c4167:24738-25820",
+     "sc-26aa2adfaf277f30:8347-9578"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 1.0,
+    "mrr@5": 0.2,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.2,
+    "top5": [
+     "sc-796c056cd27c4167:28837-29862",
+     "sc-26aa2adfaf277f30:7240-8346",
+     "sc-26aa2adfaf277f30:8347-9578",
+     "sc-2438a5933b0f5db1:59482-60509",
+     "sc-796c056cd27c4167:23483-24737"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 1.0,
+    "mrr@5": 0.2,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.2,
+    "top5": [
+     "sc-796c056cd27c4167:28837-29862",
+     "sc-26aa2adfaf277f30:7240-8346",
+     "sc-26aa2adfaf277f30:8347-9578",
+     "sc-2438a5933b0f5db1:59482-60509",
+     "sc-796c056cd27c4167:23483-24737"
+    ]
+   }
+  },
+  {
+   "query_id": "Q02",
+   "pool_size": 20,
+   "pool_recall@20": 1.0,
+   "hybrid_original": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.5,
+    "top5": [
+     "sc-26aa2adfaf277f30:11493-12770",
+     "sc-7e4e483983b04ca5:15426-16667",
+     "sc-7e4e483983b04ca5:14819-15424",
+     "sc-2438a5933b0f5db1:62637-63830",
+     "sc-2438a5933b0f5db1:57360-58453"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.5,
+    "top5": [
+     "sc-26aa2adfaf277f30:11493-12770",
+     "sc-7e4e483983b04ca5:15426-16667",
+     "sc-2438a5933b0f5db1:62637-63830",
+     "sc-2438a5933b0f5db1:79651-81112",
+     "sc-796c056cd27c4167:29863-30911"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.5,
+    "top5": [
+     "sc-26aa2adfaf277f30:11493-12770",
+     "sc-7e4e483983b04ca5:15426-16667",
+     "sc-2438a5933b0f5db1:62637-63830",
+     "sc-2438a5933b0f5db1:79651-81112",
+     "sc-796c056cd27c4167:29863-30911"
+    ]
+   }
+  },
+  {
+   "query_id": "Q03",
+   "pool_size": 20,
+   "pool_recall@20": 1.0,
+   "hybrid_original": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-2438a5933b0f5db1:85577-86706",
+     "sc-2438a5933b0f5db1:93853-94989",
+     "sc-2438a5933b0f5db1:89276-90530",
+     "sc-26aa2adfaf277f30:11493-12770",
+     "sc-2438a5933b0f5db1:55332-56395"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-2438a5933b0f5db1:85577-86706",
+     "sc-2438a5933b0f5db1:93853-94989",
+     "sc-26aa2adfaf277f30:11493-12770",
+     "sc-2438a5933b0f5db1:55332-56395",
+     "sc-26aa2adfaf277f30:10477-11492"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-2438a5933b0f5db1:85577-86706",
+     "sc-2438a5933b0f5db1:93853-94989",
+     "sc-2438a5933b0f5db1:55332-56395",
+     "sc-26aa2adfaf277f30:11493-12770",
+     "sc-26aa2adfaf277f30:10477-11492"
+    ]
+   }
+  },
+  {
+   "query_id": "Q04",
+   "pool_size": 20,
+   "pool_recall@20": 0.0,
+   "hybrid_original": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.2,
+    "top5": [
+     "sc-ab2a746e4d3deaf9:48370-49461",
+     "sc-efbf193a24e75f12:8418-9514",
+     "sc-efbf193a24e75f12:12464-13669",
+     "sc-ab2a746e4d3deaf9:45839-47323",
+     "sc-efbf193a24e75f12:13671-14964"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-efbf193a24e75f12:13671-14964",
+     "sc-efbf193a24e75f12:12464-13669",
+     "sc-efbf193a24e75f12:8418-9514",
+     "sc-ab2a746e4d3deaf9:48370-49461",
+     "sc-ab2a746e4d3deaf9:44516-45837"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-efbf193a24e75f12:13671-14964",
+     "sc-efbf193a24e75f12:8418-9514",
+     "sc-efbf193a24e75f12:12464-13669",
+     "sc-ab2a746e4d3deaf9:48370-49461",
+     "sc-ab2a746e4d3deaf9:44516-45837"
+    ]
+   }
+  },
+  {
+   "query_id": "Q05",
+   "pool_size": 20,
+   "pool_recall@20": 1.0,
+   "hybrid_original": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-4c4284c9c3e39208:7883-8891",
+     "sc-d49d61fc4803b680:16191-17314",
+     "sc-71a194b827fe7b96:26755-27914",
+     "sc-d49d61fc4803b680:18658-19638",
+     "sc-4c4284c9c3e39208:5802-6831"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-4c4284c9c3e39208:7883-8891",
+     "sc-d49d61fc4803b680:16191-17314",
+     "sc-d49d61fc4803b680:11318-12567",
+     "sc-d49d61fc4803b680:14685-16190",
+     "sc-4c4284c9c3e39208:5802-6831"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-4c4284c9c3e39208:7883-8891",
+     "sc-d49d61fc4803b680:16191-17314",
+     "sc-d49d61fc4803b680:11318-12567",
+     "sc-d49d61fc4803b680:14685-16190",
+     "sc-4c4284c9c3e39208:5802-6831"
+    ]
+   }
+  },
+  {
+   "query_id": "Q06",
+   "pool_size": 20,
+   "pool_recall@20": 0.0,
+   "hybrid_original": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 0.0,
+    "mrr@5_sens25": 0.0,
+    "top5": [
+     "sc-abaf0e20b5b849c1:48391-49877",
+     "sc-abaf0e20b5b849c1:53569-54628",
+     "sc-abaf0e20b5b849c1:3299-4564",
+     "sc-abaf0e20b5b849c1:44841-46012",
+     "sc-ab2a746e4d3deaf9:27586-28819"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 0.0,
+    "mrr@5_sens25": 0.0,
+    "top5": [
+     "sc-abaf0e20b5b849c1:48391-49877",
+     "sc-abaf0e20b5b849c1:53569-54628",
+     "sc-abaf0e20b5b849c1:3299-4564",
+     "sc-abaf0e20b5b849c1:51960-52775",
+     "sc-abaf0e20b5b849c1:46014-47184"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 0.0,
+    "mrr@5_sens25": 0.0,
+    "top5": [
+     "sc-abaf0e20b5b849c1:48391-49877",
+     "sc-abaf0e20b5b849c1:53569-54628",
+     "sc-abaf0e20b5b849c1:51960-52775",
+     "sc-abaf0e20b5b849c1:3299-4564",
+     "sc-abaf0e20b5b849c1:46014-47184"
+    ]
+   }
+  },
+  {
+   "query_id": "Q07",
+   "pool_size": 20,
+   "pool_recall@20": 1.0,
+   "hybrid_original": {
+    "recall@5": 1.0,
+    "mrr@5": 0.3333333333333333,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-8fcec41b4f558d04:16325-17731",
+     "sc-8fcec41b4f558d04:19590-20649",
+     "sc-8fcec41b4f558d04:17732-18837",
+     "sc-8fcec41b4f558d04:652-1864",
+     "sc-8fcec41b4f558d04:26720-27688"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.5,
+    "top5": [
+     "sc-8fcec41b4f558d04:19590-20649",
+     "sc-8fcec41b4f558d04:16325-17731",
+     "sc-8fcec41b4f558d04:652-1864",
+     "sc-8fcec41b4f558d04:26720-27688",
+     "sc-03d72be4fab2889e:58543-59692"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.3333333333333333,
+    "top5": [
+     "sc-8fcec41b4f558d04:19590-20649",
+     "sc-8fcec41b4f558d04:652-1864",
+     "sc-8fcec41b4f558d04:16325-17731",
+     "sc-8fcec41b4f558d04:26720-27688",
+     "sc-03d72be4fab2889e:58543-59692"
+    ]
+   }
+  },
+  {
+   "query_id": "Q08",
+   "pool_size": 20,
+   "pool_recall@20": 1.0,
+   "hybrid_original": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-cda23a965265eca6:14619-15882",
+     "sc-cda23a965265eca6:15883-17432",
+     "sc-cda23a965265eca6:29704-30713",
+     "sc-cda23a965265eca6:13514-14617",
+     "sc-2438a5933b0f5db1:2148-3656"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-cda23a965265eca6:14619-15882",
+     "sc-cda23a965265eca6:15883-17432",
+     "sc-cda23a965265eca6:29704-30713",
+     "sc-cda23a965265eca6:13514-14617",
+     "sc-cda23a965265eca6:18490-19589"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "sc-cda23a965265eca6:14619-15882",
+     "sc-cda23a965265eca6:15883-17432",
+     "sc-cda23a965265eca6:29704-30713",
+     "sc-cda23a965265eca6:13514-14617",
+     "sc-cda23a965265eca6:18490-19589"
+    ]
+   }
+  },
+  {
+   "query_id": "Q09",
+   "pool_size": 20,
+   "pool_recall@20": 1.0,
+   "hybrid_original": {
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 0.5,
+    "top5": [
+     "statute-contract-extract:1663-2944",
+     "statute-contract-extract:11960-13067",
+     "statute-contract-extract:7783-8536",
+     "statute-contract-extract:13069-14156",
+     "statute-contract-extract:8538-9483"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "statute-contract-extract:11960-13067",
+     "statute-contract-extract:13069-14156",
+     "statute-contract-extract:1663-2944",
+     "statute-contract-extract:15198-16441",
+     "statute-contract-extract:7783-8536"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "recall@5_sens25": 1.0,
+    "mrr@5_sens25": 1.0,
+    "top5": [
+     "statute-contract-extract:11960-13067",
+     "statute-contract-extract:13069-14156",
+     "statute-contract-extract:1663-2944",
+     "statute-contract-extract:15198-16441",
+     "statute-contract-extract:7783-8536"
+    ]
+   }
+  },
+  {
+   "query_id": "Q10",
+   "pool_size": 20,
+   "pool_recall@20": 0.0,
+   "hybrid_original": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 0.0,
+    "mrr@5_sens25": 0.0,
+    "top5": [
+     "sc-ab2a746e4d3deaf9:48370-49461",
+     "sc-efbf193a24e75f12:11520-12462",
+     "sc-ab2a746e4d3deaf9:45839-47323",
+     "sc-d49d61fc4803b680:1198-2710",
+     "sc-d49d61fc4803b680:6118-7557"
+    ]
+   },
+   "pointwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 0.0,
+    "mrr@5_sens25": 0.0,
+    "top5": [
+     "sc-ab2a746e4d3deaf9:48370-49461",
+     "sc-efbf193a24e75f12:11520-12462",
+     "sc-d49d61fc4803b680:6118-7557",
+     "sc-d49d61fc4803b680:1198-2710",
+     "sc-ab2a746e4d3deaf9:29899-31366"
+    ]
+   },
+   "pairwise": {
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "recall@5_sens25": 0.0,
+    "mrr@5_sens25": 0.0,
+    "top5": [
+     "sc-ab2a746e4d3deaf9:48370-49461",
+     "sc-efbf193a24e75f12:11520-12462",
+     "sc-d49d61fc4803b680:6118-7557",
+     "sc-d49d61fc4803b680:1198-2710",
+     "sc-ab2a746e4d3deaf9:29899-31366"
+    ]
+   }
+  }
+ ],
+ "frozen": {
+  "pointwise": "ae9b3569d2bd3f80bc899150a5d80bed5aac4d6c23a3e10cbf4db1ceeeccc38e",
+  "pairwise": "62a07a5b8be6d0e7fbe318dbd77cd8e9c5684fe4ad00bbbfe160ab20e3208286"
+ }
+}
