@@ -1,0 +1,1 @@
+{"ts": "2026-12-22T07:58:39", "op_id": "53a1e0440f", "operation": "import_file", "scope": "matter-b", "ok": true, "context": {"file": "Aastha_Rai_SDE_Intern_Resume.pdf"}, "steps": [{"step": "hash_file", "status": "ok", "seconds": 0.0225}, {"step": "extract_and_register", "status": "ok", "seconds": 0.1334}]}

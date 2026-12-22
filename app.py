@@ -107,7 +107,8 @@ with st.sidebar.expander("Demo data"):
             ws.import_file(M / "matter-b" / f"{f}.pdf", MATTER_B)
         row = next(r for r in load_split("public_eval") if r["source_file"].endswith("client_a_meeting.txt"))
         ws.register_meeting(MATTER_A, row, config.PACK / row["source_file"])
-        st.success("Loaded petition + reply v1 + meeting for Client A; note + response for Client B.")
+        n_ok = sum(r["ok"] for r in ws.import_public_samples())
+        st.success(f"Loaded petition + reply v1 + meeting for Client A; note + response for Client B; {n_ok}/4 public sample pages processed.")
     if st.button("Import corrected reply (response_v2.pdf) into Client A") and scope == MATTER_A:
         st.session_state["out_import"] = ws.import_file(config.DATA / "matters/matter-a/response_v2.pdf", MATTER_A)
 
@@ -154,11 +155,11 @@ if page == "Documents":
             if pick != cur:
                 ws.select_reply(scope, did, pick); st.rerun()
         st.subheader("Read a document and open an entity in its source")
-        mine = [d for d in docs if d["scope"] == scope]
+        mine = [d for d in docs if d["scope"] in (scope, PUBLIC)]
         if mine:
-            sel = st.selectbox("Document copy", [f"{d['document_id']}@{d['version_id']}" for d in mine])
-            did, vid = sel.split("@")
-            v = ws.reg.get_version(scope, did, vid, scope)
+            sel = st.selectbox("Document copy (public sample pages and this client's files)", [f"{d['scope']}|{d['document_id']}@{d['version_id']}" for d in mine])
+            dscope, rest = sel.split("|"); did, vid = rest.split("@")
+            v = ws.reg.get_version(dscope, did, vid, scope)
             pg = st.selectbox("Page", v.pages_processed)
             pt = ws.reg.page(v, pg)
             st.caption(f"Extracted by **{pt.method}**; quality: {pt.quality.get('reason')}")
@@ -237,6 +238,50 @@ elif page == "Library search":
                 st.caption(a["note"] + " " + a["disclaimer"])
                 for c in a["citations"]:
                     st.caption(f"[{c['cite']}] {c['title']} ({c['decision_date'] or 'n.d.'}) {c['document_id']} chars {c['start']}-{c['end']}")
+
+    if scope == MATTER_A and any(d["document_id"].endswith("petition") and d["scope"] == scope for d in ws.documents(scope)):
+        st.divider()
+        st.subheader("Research from the client's petition")
+        pet_id = next(d["document_id"] for d in ws.documents(scope) if d["document_id"].endswith("petition") and d["scope"] == scope)
+        if st.button("Derive the research question from the petition"):
+            st.session_state["out_petq"] = ws.petition_research_inputs(scope, pet_id)
+        pq = st.session_state.get("out_petq")
+        if pq:
+            if not pq["ok"]:
+                show_error(pq)
+            else:
+                v = pq["value"]
+                st.write(f"**Question** (from {v['petition']['document_id']}@{v['petition']['version']}): {v['question']}")
+                st.caption(f"Basis sentence: {' '.join(v['basis']['issue_sentence'].split())} | context used: {v['basis']['context']}")
+                st.caption(f"Client's position for the answer: {v['client_position']}. Counter-evidence is searched separately.")
+                if st.button("Search with the petition question (Supreme Court of India)"):
+                    fp = get_fastpath(); f10 = Filters(court="Supreme Court of India")
+                    with fp.request(scope):
+                        res = eng.search(v["search_query"], "hybrid", k=20, filters=f10, graph=get_graph() if use_graph else None)
+                        hits = res["hits"]
+                        if use_rr and rr:
+                            from vaidh.rerank import featurize
+                            mask, _ = eng.mask(f10)
+                            X = featurize(eng, v["search_query"], [h.idx for h in hits], eng._relevance(v["search_query"], mask))
+                            hits = [hits[i] for i in np.argsort(-rr["scorers"][rr["preferred"]].score(X), kind="stable")]
+                        cres = eng.search(v["counter_query"], "hybrid", k=6, filters=f10)
+                    top = [eng.describe(h) for h in hits[:6]]
+                    ans = build_answer(eng, v["search_query"], top, petition=True, counter_hits=[eng.describe(h) for h in cres["hits"]], counter_query=v["counter_query"])
+                    st.session_state["out_petans"] = {"answer": ans, "top": top, "graph": res["graph_info"]}
+        pa = st.session_state.get("out_petans")
+        if pa and scope == MATTER_A:
+            a = pa["answer"]
+            if a["status"] != "answered":
+                st.warning(a["message"])
+            else:
+                for x in a["sentences"]:
+                    st.write(f"{x['text']} **[{x['cite']}]**" + (" - *evidence that LIMITS the client's position*" if x["label"] == "limiting" else ""))
+                for c in a["citations"]:
+                    st.caption(f"[{c['cite']}] {c['title']} ({c['decision_date'] or 'n.d.'}) {c['document_id']} chars {c['start']}-{c['end']}")
+                st.caption(a["note"] + " " + a["disclaimer"])
+            st.write("Top passages: " + "; ".join(f"#{h['rank']} {h['title'][:38]}{' (graph)' if h['via_graph'] else ''}" for h in pa["top"]))
+            if pa["graph"] and pa["graph"]["nodes_used"]:
+                st.caption(f"Graph nodes used: {list(pa['graph']['nodes_used'])}; blocked by filters: {len(pa['graph']['blocked_by_filter'])}")
 
 # ================================================================================================ Review
 elif page == "Review":
@@ -325,6 +370,10 @@ elif page == "Meetings":
             else:
                 m = r["value"]
                 st.caption(f"Roles from `{m['role_source']}` | result {'reused from the client cache' if m['cache'] == 'hit' else 'computed now'}")
+                st.subheader("Predicted semantic role of every span")
+                st.dataframe([{"span": x["span_id"], "speaker": x["speaker"], "role": x["role"],
+                               "confidence": None if x["confidence"] is None else round(x["confidence"], 2), "text": x["text"]} for x in m["span_roles"]])
+                st.subheader("Generated minutes")
                 st.markdown(render_markdown(m))
                 with st.expander("Structured minutes (JSON, every item has its source span)"):
                     st.json(m)

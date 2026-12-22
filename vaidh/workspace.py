@@ -183,6 +183,27 @@ class Workspace:
     def documents(self, scope: str) -> list[dict]:
         return self.reg.list_documents(scope)
 
+    def import_public_samples(self) -> list[dict]:
+        """The four pages the assignment asks to process (native text or OCR), registered as PUBLIC documents."""
+        req = json.loads((config.DATA / "required_inputs.json").read_text(encoding="utf-8"))
+        out = []
+        for smp in req["pdf_processing_samples"]:
+            mode = "ocr" if smp.get("mode") == "ocr" else "auto"
+            out.append(self.import_file(config.PACK / smp["path"], config.SCOPE_PUBLIC, pages=smp["pages"], lang=smp["language"],
+                                        synthetic=smp.get("synthetic", False), mode=mode))
+        return out
+
+    def petition_research_inputs(self, scope: str, petition_id: str) -> dict:
+        """Question + counter-evidence query derived from the CURRENT copy of the client's petition (its own words)."""
+        def go(t: OpTrace):
+            with t.step("resolve_current_copy"):
+                v = self._current(scope, petition_id)
+            with t.step("derive_question"):
+                from .answer import derive_petition_question
+                d = derive_petition_question("\n".join(self.reg.page(v, p).text for p in v.pages_processed))
+            return {**d, "petition": {"document_id": v.document_id, "version": v.version_id}}
+        return self.run("petition_question", scope, go, petition=petition_id)
+
     def select_reply(self, scope: str, document_id: str, version_id: str) -> None:
         self.reg.select_current(scope, document_id, version_id, scope)
 
@@ -318,6 +339,8 @@ class Workspace:
                     source = f"model:{mdir.name}:{self._model_sha(mdir)[:12]}"
             with t.step("build_minutes"):
                 m = generate_minutes(meeting_id, scope, text, spans, source)
+                m["span_roles"] = [{"span_id": s["span_id"], "turn_id": s["turn_id"], "speaker": s["speaker"], "role": s["role"],
+                                    "confidence": s.get("confidence"), "text": s["text"]} for s in spans]   # the per-span roles the minutes were built from
             with t.step("cache_store"):
                 self.cache.put(scope, key, m, {"inputs": [sha], "operation": "minutes", "roles": roles})
             return {**m, "cache": "miss"}
