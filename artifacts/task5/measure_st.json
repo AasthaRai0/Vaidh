@@ -1,0 +1,146 @@
+{
+ "operation": "Hybrid top-20 retrieval (filters on, graph off) + reranker feature extraction, ten public questions, full library",
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "logical_cores": 12,
+  "ram_gib": 15.7,
+  "gpu": "none used",
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9"
+ },
+ "processes": 1,
+ "threads_note": "numpy/BLAS default threads; single Python process",
+ "corpus": {
+  "records": 244,
+  "words": 1000000,
+  "passages": 5413
+ },
+ "dense_backend": "st:sentence-transformers/all-MiniLM-L6-v2",
+ "dense_backend_note": "",
+ "units": "milliseconds per request (one question)",
+ "index_build_seconds": 21.2,
+ "rows": [
+  {
+   "label": "A baseline (no reuse)",
+   "requests": 50,
+   "passes": 5,
+   "n": 50,
+   "mean_ms": 142.81,
+   "median_ms": 126.91,
+   "min_ms": 97.2,
+   "max_ms": 287.04,
+   "p90_ms": 220.27,
+   "first_pass_mean_ms": 132.94
+  },
+  {
+   "label": "B optimised, first-time requests (cache cleared before every request)",
+   "requests": 50,
+   "passes": 5,
+   "n": 50,
+   "mean_ms": 57.09,
+   "median_ms": 55.52,
+   "min_ms": 30.01,
+   "max_ms": 108.88,
+   "p90_ms": 74.65,
+   "first_pass_mean_ms": 78.25
+  },
+  {
+   "label": "C optimised, repeated requests (cache warm after first pass)",
+   "requests": 50,
+   "passes": 5,
+   "n": 50,
+   "mean_ms": 11.99,
+   "median_ms": 8.12,
+   "min_ms": 6.1,
+   "max_ms": 35.63,
+   "p90_ms": 28.46,
+   "first_pass_mean_ms": 28.65
+  }
+ ],
+ "speedup_median": {
+  "B_vs_A": 2.29,
+  "C_vs_A": 15.63
+ },
+ "results_identical_rankings": true,
+ "results_identical_features": true,
+ "quality": {
+  "baseline": {
+   "mean_recall@5": 0.6,
+   "mean_mrr@5": 0.41666666666666663
+  },
+  "optimised": {
+   "mean_recall@5": 0.6,
+   "mean_mrr@5": 0.41666666666666663
+  }
+ },
+ "memory_mib": {
+  "rss_before_index": 112.4,
+  "rss_after_baseline_runs": 621.5,
+  "rss_after_cached_runs": 621.6,
+  "peak_rss": null,
+  "query_cache": {
+   "entries": 20,
+   "hits": 280,
+   "misses": 20,
+   "bytes": 433040
+  },
+  "cache_mib": 0.41
+ },
+ "cache_use": {
+  "cache_type": "in-memory query-vector memo, per client scope, LRU 256",
+  "hits": 280,
+  "misses": 20
+ },
+ "client_switch_reuses_nothing": true,
+ "scaling": {
+  "points": [
+   {
+    "fraction": 0.25,
+    "passages": 1584,
+    "words": 292947,
+    "sparse_build_s": 0.41,
+    "dense_build_s": 147.07,
+    "total_build_s": 148.81,
+    "hybrid_median_ms": 29.6,
+    "sparse_query_ms": 2.96,
+    "dense_query_ms": 27.76,
+    "rss_mib": 754.1,
+    "dense_matrix_mib": 2.3
+   },
+   {
+    "fraction": 0.5,
+    "passages": 2886,
+    "words": 533705,
+    "sparse_build_s": 0.8,
+    "dense_build_s": 252.66,
+    "total_build_s": 255.05,
+    "hybrid_median_ms": 25.69,
+    "sparse_query_ms": 2.19,
+    "dense_query_ms": 17.44,
+    "rss_mib": 706.5,
+    "dense_matrix_mib": 4.2
+   },
+   {
+    "fraction": 1.0,
+    "passages": 5413,
+    "words": 1000000,
+    "sparse_build_s": 1.68,
+    "dense_build_s": 0.0,
+    "total_build_s": 3.3,
+    "hybrid_median_ms": 24.03,
+    "sparse_query_ms": 3.46,
+    "dense_query_ms": 32.41,
+    "rss_mib": 826.7,
+    "dense_matrix_mib": 7.9
+   }
+  ],
+  "linear_extrapolation_to_10M_words": {
+   "sparse_build_s": 17.8,
+   "dense_build_s": 0.0,
+   "hybrid_median_ms": 24.0,
+   "sparse_query_ms": 9.8,
+   "dense_query_ms": 91.6
+  },
+  "note": "linear fit between the 25% and 100% points; a straight-line guess, not a measurement"
+ }
+}

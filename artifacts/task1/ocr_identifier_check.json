@@ -1,0 +1,47 @@
+[
+ {
+  "doc": "controlled-ocr-en",
+  "method": "ocr",
+  "cer_before": 0.0,
+  "identifiers_before": {
+   "reference_ids": [
+    "OCR-2026-004"
+   ],
+   "lost": [],
+   "added": [],
+   "ids_preserved": true
+  }
+ },
+ {
+  "doc": "controlled-ocr-hi",
+  "method": "ocr",
+  "cer_before": 0.013029315960912053,
+  "identifiers_before": {
+   "reference_ids": [
+    "OCR-2026-004"
+   ],
+   "lost": [
+    "OCR-2026-004"
+   ],
+   "added": [],
+   "ids_preserved": false
+  },
+  "repairs": [
+   {
+    "from": "0(7९-2026-004",
+    "to": "OCR-2026-004",
+    "evidence_from_english_pass": "OCR-2026-0041"
+   }
+  ],
+  "cer_after": 0.0,
+  "identifiers_after": {
+   "reference_ids": [
+    "OCR-2026-004"
+   ],
+   "lost": [],
+   "added": [],
+   "ids_preserved": true
+  },
+  "text_after": "कृत्रिम ओसीआर अभ्यास\nयह केवल मूल्यांकन के लिए बनाया गया पृष्ठ है। यह किसी अदालत का दस्तावेज नहीं है।\nचालान संख्या: OCR-2026-004। कुल चालान राशि: 4,80,000 रुपये।\nप्राप्त राशि 80,000 रुपये है। चालान का पूरा भुगतान नहीं हुआ है।\nभुगतान की तारीख दर्ज नहीं है। पाठ साफ करते समय राशि और नहीं शब्द को सुरक्षित रखें।"
+ }
+]

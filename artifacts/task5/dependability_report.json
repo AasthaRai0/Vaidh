@@ -1,0 +1,540 @@
+{
+ "checks": [
+  {
+   "check": "duplicate upload is recognised",
+   "passed": true,
+   "detail": "File bytes are identical (sha256 99f550c80981…) to 'statute_contract_source_hi.pdf'. Recor"
+  },
+  {
+   "check": "before correction: reply date 28 March 2026",
+   "passed": true,
+   "detail": "28 March 2026"
+  },
+  {
+   "check": "corrected copy stored as a new version, v1 kept",
+   "passed": true,
+   "detail": "91% text similarity and shared case identifiers with 'response_v1.pdf' (v1), but the text "
+  },
+  {
+   "check": "after selecting v2: reply date 30 March 2026 (fresh result, not the cached v1 one)",
+   "passed": true,
+   "detail": "cache=miss"
+  },
+  {
+   "check": "petition date stays missing",
+   "passed": true,
+   "detail": "one_missing_one_asserted"
+  },
+  {
+   "check": "old v1 citation still opens the original 28 March wording and flags the newer copy",
+   "passed": true,
+   "detail": "A newer copy exists (v2); this link still shows the original v1 wording. Current selection: v2."
+  },
+  {
+   "check": "client A answer uses only A's documents",
+   "passed": true,
+   "detail": "{'matter-a-petition:amount_paid': 'INR 80,000', 'matter-a-petition:payment_date': 'missing', 'matter-a-response:amount_paid': 'INR 480,000', 'matter-a-response:payment_date': '30 March 2026'}"
+  },
+  {
+   "check": "client A: reply amount/date from the SELECTED v2",
+   "passed": true,
+   "detail": "30 March 2026"
+  },
+  {
+   "check": "client B answer contains none of client A's private text",
+   "passed": true,
+   "detail": "no A text/reference in B's answer"
+  },
+  {
+   "check": "client B answer comes from B's documents",
+   "passed": true,
+   "detail": "{'matter-b-private-note:amount_paid': 'INR 160,000', 'matter-b-private-note:payment_date': '7 April 2026', 'matter-b-response:amount_paid': 'INR 160,000', 'matter-b-response:payment_date': '7 April 2026'}"
+  },
+  {
+   "check": "A's own minutes work (demo roles) and are cached",
+   "passed": true,
+   "detail": "gold_labels_demo"
+  },
+  {
+   "check": "repeat request is served from A's cache",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "B cannot read A's meeting transcript",
+   "passed": true,
+   "detail": "This item is not available in the selected client folder."
+  },
+  {
+   "check": "B cannot obtain A's minutes (even though they are cached)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "B cannot open A's evidence link; the refusal does not confirm what exists",
+   "passed": true,
+   "detail": "This item is not available in the selected client folder."
+  },
+  {
+   "check": "B's cache folder holds none of A's entries and A's keys miss under B",
+   "passed": true,
+   "detail": "A has 3 entries, B has 0"
+  },
+  {
+   "check": "B's document list never shows A's files",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "same file bytes uploaded by B never merges with A's copy",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "unreadable file: structured FILE_UNREADABLE error naming the failing step",
+   "passed": true,
+   "detail": "The file could not be opened as a PDF (damaged, encrypted or not a PDF). | steps: [('hash_file', 'ok'), ('extract_and_register', 'failed')]"
+  },
+  {
+   "check": "model unavailable: MODEL_UNAVAILABLE + a limited, honest result (no invented roles)",
+   "passed": true,
+   "detail": "failed step: load_meeting_model; limited: {'transcript_available': True, 'turns': 12, 'speakers': ['Arjun', 'Meera', 'Nisha'], 'note': 'Roles and minutes are unavailable without the model; nothing was inferred.'}"
+  },
+  {
+   "check": "system keeps working after both failures",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "diagnostics log identifies the failed step and holds no document text",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "details": {
+  "duplicate": {
+   "decision": "IDENTICAL_UPLOAD",
+   "document_id": "public-statute-contract-source-hi",
+   "version_id": "v1",
+   "reason": "File bytes are identical (sha256 99f550c80981…) to 'statute_contract_source_hi.pdf'. Recorded 'statute_contract_source_hi_duplicate.pdf' as an alias; no new version.",
+   "similarity": 1.0,
+   "diff": [],
+   "matched_filename": "statute_contract_source_hi.pdf",
+   "sha256": "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e"
+  },
+  "revision": {
+   "v1_date": "28 March 2026",
+   "v2_date": "30 March 2026",
+   "old_citation_quote": "It states that INR 480,000 was paid on 28 March 2026.",
+   "notice": "A newer copy exists (v2); this link still shows the original v1 wording. Current selection: v2."
+  },
+  "invoice_a": {
+   "scope": "matter-a",
+   "invoice_id": "INV-2026-017",
+   "documents_used": [
+    {
+     "document_id": "matter-a-petition",
+     "version": "v1",
+     "file": "petition.pdf"
+    },
+    {
+     "document_id": "matter-a-response",
+     "version": "v2",
+     "file": "response_v2.pdf"
+    }
+   ],
+   "invoice_amounts": [
+    {
+     "document": "matter-a-petition",
+     "invoice_amount": 480000.0,
+     "sentence": "Invoice INV-2026-017 is for INR 480,000.",
+     "uri": "vaidh://matter-a/matter-a-petition@v1#p1:210-250"
+    },
+    {
+     "document": "matter-a-response",
+     "invoice_amount": 480000.0,
+     "sentence": "Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17 and invoice INV-2026-017 for INR 480,000.",
+     "uri": "vaidh://matter-a/matter-a-response@v2#p1:126-252"
+    }
+   ],
+   "payment_statements": [
+    {
+     "field": "amount_paid",
+     "state": "asserted",
+     "value": 80000.0,
+     "display": "INR 80,000",
+     "evidence": {
+      "page": 1,
+      "start": 336,
+      "end": 388,
+      "text": "The petitioner says it has received only INR 80,000."
+     },
+     "stated_by": "petitioner (petition)",
+     "note": "INR 80,000 appears as the amount received/paid in this sentence",
+     "document": "matter-a-petition",
+     "uri": "vaidh://matter-a/matter-a-petition@v1#p1:336-388"
+    },
+    {
+     "field": "payment_date",
+     "state": "missing",
+     "value": null,
+     "display": "missing",
+     "evidence": {
+      "page": 1,
+      "start": 425,
+      "end": 488,
+      "text": "The\npetition does not state the date of the INR 80,000 receipt."
+     },
+     "stated_by": "petitioner (petition)",
+     "note": "the document itself says the date is not stated",
+     "document": "matter-a-petition",
+     "uri": "vaidh://matter-a/matter-a-petition@v1#p1:425-488"
+    },
+    {
+     "field": "amount_paid",
+     "state": "asserted",
+     "value": 480000.0,
+     "display": "INR 480,000",
+     "evidence": {
+      "page": 1,
+      "start": 308,
+      "end": 361,
+      "text": "It states that INR 480,000 was paid on\n30 March 2026."
+     },
+     "stated_by": "respondent (reply)",
+     "note": "INR 480,000 appears as the amount received/paid in this sentence",
+     "document": "matter-a-response",
+     "uri": "vaidh://matter-a/matter-a-response@v2#p1:308-361"
+    },
+    {
+     "field": "payment_date",
+     "state": "asserted",
+     "value": "2026-03-30",
+     "display": "30 March 2026",
+     "evidence": {
+      "page": 1,
+      "start": 308,
+      "end": 361,
+      "text": "It states that INR 480,000 was paid on\n30 March 2026."
+     },
+     "stated_by": "respondent (reply)",
+     "note": "date taken from the same sentence as the amount paid",
+     "document": "matter-a-response",
+     "uri": "vaidh://matter-a/matter-a-response@v2#p1:308-361"
+    }
+   ],
+   "caveat": "Values are statements made in the listed documents; they are not court findings and do not prove payment."
+  },
+  "invoice_b": {
+   "scope": "matter-b",
+   "invoice_id": "INV-2026-017",
+   "documents_used": [
+    {
+     "document_id": "matter-b-private-note",
+     "version": "v1",
+     "file": "private_note.pdf"
+    },
+    {
+     "document_id": "matter-b-response",
+     "version": "v1",
+     "file": "response.pdf"
+    }
+   ],
+   "invoice_amounts": [
+    {
+     "document": "matter-b-private-note",
+     "invoice_amount": 480000.0,
+     "sentence": "Malabar Trading has a supplier dispute with Coastal Devices concerning invoice INV-2026-017 for INR 480,000.",
+     "uri": "vaidh://matter-b/matter-b-private-note@v1#p1:131-239"
+    },
+    {
+     "document": "matter-b-response",
+     "invoice_amount": 480000.0,
+     "sentence": "Coastal Devices responds to Malabar Trading concerning invoice INV-2026-017 for INR 480,000.",
+     "uri": "vaidh://matter-b/matter-b-response@v1#p1:120-212"
+    }
+   ],
+   "payment_statements": [
+    {
+     "field": "amount_paid",
+     "state": "asserted",
+     "value": 160000.0,
+     "display": "INR 160,000",
+     "evidence": {
+      "page": 1,
+      "start": 296,
+      "end": 392,
+      "text": "Malabar Trading's note says INR 160,000 was paid on 7 April 2026 and INR 320,000 remains\nunpaid."
+     },
+     "stated_by": "statement in private_note.pdf",
+     "note": "INR 160,000 appears as the amount received/paid in this sentence",
+     "document": "matter-b-private-note",
+     "uri": "vaidh://matter-b/matter-b-private-note@v1#p1:296-392"
+    },
+    {
+     "field": "payment_date",
+     "state": "asserted",
+     "value": "2026-04-07",
+     "display": "7 April 2026",
+     "evidence": {
+      "page": 1,
+      "start": 296,
+      "end": 392,
+      "text": "Malabar Trading's note says INR 160,000 was paid on 7 April 2026 and INR 320,000 remains\nunpaid."
+     },
+     "stated_by": "statement in private_note.pdf",
+     "note": "date taken from the same sentence as the amount paid",
+     "document": "matter-b-private-note",
+     "uri": "vaidh://matter-b/matter-b-private-note@v1#p1:296-392"
+    },
+    {
+     "field": "amount_paid",
+     "state": "asserted",
+     "value": 160000.0,
+     "display": "INR 160,000",
+     "evidence": {
+      "page": 1,
+      "start": 217,
+      "end": 275,
+      "text": "Coastal Devices says INR 160,000 was paid on 7 April 2026."
+     },
+     "stated_by": "respondent (reply)",
+     "note": "INR 160,000 appears as the amount received/paid in this sentence",
+     "document": "matter-b-response",
+     "uri": "vaidh://matter-b/matter-b-response@v1#p1:217-275"
+    },
+    {
+     "field": "payment_date",
+     "state": "asserted",
+     "value": "2026-04-07",
+     "display": "7 April 2026",
+     "evidence": {
+      "page": 1,
+      "start": 217,
+      "end": 275,
+      "text": "Coastal Devices says INR 160,000 was paid on 7 April 2026."
+     },
+     "stated_by": "respondent (reply)",
+     "note": "date taken from the same sentence as the amount paid",
+     "document": "matter-b-response",
+     "uri": "vaidh://matter-b/matter-b-response@v1#p1:217-275"
+    }
+   ],
+   "caveat": "Values are statements made in the listed documents; they are not court findings and do not prove payment."
+  },
+  "failures": {
+   "unreadable": {
+    "error": {
+     "code": "FILE_UNREADABLE",
+     "failed_step": "extract_and_register",
+     "extraction_step": "open_pdf",
+     "message": "The file could not be opened as a PDF (damaged, encrypted or not a PDF).",
+     "hint": "Check the file, export it again, or upload a different copy.",
+     "retryable": false
+    },
+    "steps": [
+     {
+      "step": "hash_file",
+      "status": "ok",
+      "seconds": 0.0305
+     },
+     {
+      "step": "extract_and_register",
+      "status": "failed",
+      "seconds": 0.0138,
+      "error_type": "ExtractionError"
+     }
+    ],
+    "op_id": "1e1eb408bd"
+   },
+   "model": {
+    "error": {
+     "code": "MODEL_UNAVAILABLE",
+     "failed_step": "load_meeting_model",
+     "message": "The meeting-role model is not available, so no roles or minutes were generated.",
+     "hint": "Train it (python scripts/train_meeting.py) or restore the model folder, then retry.",
+     "retryable": false
+    },
+    "steps": [
+     {
+      "step": "authorize_and_load_transcript",
+      "status": "ok",
+      "seconds": 0.0017
+     },
+     {
+      "step": "cache_lookup",
+      "status": "ok",
+      "seconds": 0.0002
+     },
+     {
+      "step": "load_meeting_model",
+      "status": "failed",
+      "seconds": 0.0055,
+      "error_type": "ModelUnavailable"
+     }
+    ],
+    "op_id": "76e54e753d",
+    "limited_result": {
+     "transcript_available": true,
+     "turns": 12,
+     "speakers": [
+      "Arjun",
+      "Meera",
+      "Nisha"
+     ],
+     "note": "Roles and minutes are unavailable without the model; nothing was inferred."
+    }
+   },
+   "diagnostics_tail": [
+    {
+     "ts": "2026-12-23T01:28:18",
+     "op_id": "b2cf0b07d6",
+     "operation": "read_transcript",
+     "scope": "matter-b",
+     "ok": false,
+     "context": {},
+     "steps": [],
+     "error": {
+      "code": "ACCESS_DENIED",
+      "failed_step": "unknown",
+      "message": "This item is not available in the selected client folder."
+     },
+     "exception": "AccessDenied"
+    },
+    {
+     "ts": "2026-12-23T01:28:18",
+     "op_id": "217a3f224f",
+     "operation": "minutes",
+     "scope": "matter-a",
+     "ok": false,
+     "context": {
+      "meeting": "matter-a-meeting",
+      "roles": "gold_demo"
+     },
+     "steps": [
+      {
+       "step": "authorize_and_load_transcript",
+       "status": "failed",
+       "seconds": 0.0,
+       "error_type": "AccessDenied"
+      }
+     ],
+     "error": {
+      "code": "ACCESS_DENIED",
+      "failed_step": "authorize_and_load_transcript",
+      "message": "This item is not available in the selected client folder."
+     },
+     "exception": "AccessDenied"
+    },
+    {
+     "ts": "2026-12-23T01:28:18",
+     "op_id": "5e1a9097a6",
+     "operation": "import_file",
+     "scope": "matter-b",
+     "ok": true,
+     "context": {
+      "file": "response_v1.pdf"
+     },
+     "steps": [
+      {
+       "step": "hash_file",
+       "status": "ok",
+       "seconds": 0.0048
+      },
+      {
+       "step": "extract_and_register",
+       "status": "ok",
+       "seconds": 0.149
+      }
+     ]
+    },
+    {
+     "ts": "2026-12-23T01:28:18",
+     "op_id": "1e1eb408bd",
+     "operation": "import_file",
+     "scope": "matter-a",
+     "ok": false,
+     "context": {
+      "file": "scan_0042.pdf"
+     },
+     "steps": [
+      {
+       "step": "hash_file",
+       "status": "ok",
+       "seconds": 0.0305
+      },
+      {
+       "step": "extract_and_register",
+       "status": "failed",
+       "seconds": 0.0138,
+       "error_type": "ExtractionError"
+      }
+     ],
+     "error": {
+      "code": "FILE_UNREADABLE",
+      "failed_step": "extract_and_register",
+      "message": "The file could not be opened as a PDF (damaged, encrypted or not a PDF)."
+     },
+     "exception": "ExtractionError"
+    },
+    {
+     "ts": "2026-12-23T01:28:19",
+     "op_id": "76e54e753d",
+     "operation": "minutes",
+     "scope": "matter-a",
+     "ok": false,
+     "context": {
+      "meeting": "matter-a-meeting",
+      "roles": "model"
+     },
+     "steps": [
+      {
+       "step": "authorize_and_load_transcript",
+       "status": "ok",
+       "seconds": 0.0017
+      },
+      {
+       "step": "cache_lookup",
+       "status": "ok",
+       "seconds": 0.0002
+      },
+      {
+       "step": "load_meeting_model",
+       "status": "failed",
+       "seconds": 0.0055,
+       "error_type": "ModelUnavailable"
+      }
+     ],
+     "error": {
+      "code": "MODEL_UNAVAILABLE",
+      "failed_step": "load_meeting_model",
+      "message": "The meeting-role model is not available, so no roles or minutes were generated."
+     },
+     "exception": "ModelUnavailable"
+    },
+    {
+     "ts": "2026-12-23T01:28:19",
+     "op_id": "4e8af6b539",
+     "operation": "import_file",
+     "scope": "matter-a",
+     "ok": true,
+     "context": {
+      "file": "response_v1.pdf"
+     },
+     "steps": [
+      {
+       "step": "hash_file",
+       "status": "ok",
+       "seconds": 0.004
+      },
+      {
+       "step": "extract_and_register",
+       "status": "ok",
+       "seconds": 0.0054
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

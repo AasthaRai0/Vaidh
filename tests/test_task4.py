@@ -103,7 +103,7 @@ def checker(reg):
 
 
 def test_nine_supplied_claims(checker):
-    rows = [json.loads(l) for l in open(config.DATA / "references/claim_checks.jsonl")]
+    rows = [json.loads(l) for l in open(config.DATA / "references/claim_checks.jsonl", encoding="utf-8")]
     res = [checker.check(r["claim_id"], r["claim"], r["cited_evidence"]) for r in rows]
     s = score_claims(res, rows)
     assert s["false_accepts"].startswith("0/") and s["supported_claims_accepted"] == "3/3"
@@ -113,7 +113,7 @@ def test_nine_supplied_claims(checker):
 
 
 def test_counterfactual_changes_only_the_evidence(checker):
-    rows = {json.loads(l)["claim_id"]: json.loads(l) for l in open(config.DATA / "references/claim_checks.jsonl")}
+    rows = {json.loads(l)["claim_id"]: json.loads(l) for l in open(config.DATA / "references/claim_checks.jsonl", encoding="utf-8")}
     c3, c4 = rows["C03"], rows["C04"]
     assert c3["claim"] == c4["claim"]
     r3 = checker.check("C03", c3["claim"], c3["cited_evidence"]); r4 = checker.check("C04", c4["claim"], c4["cited_evidence"])

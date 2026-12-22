@@ -1137,8 +1137,8 @@
    "out": "artifacts/meeting_smoke"
   },
   "device": "cpu",
-  "torch": "2.11.0+cpu",
-  "transformers": "4.46.3",
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
   "python": "3.11.9",
   "machine": "Windows-10-10.0.26300-SP0"
  }
