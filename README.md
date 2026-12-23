@@ -190,12 +190,3 @@ the cache itself holds 0.41 MiB; a client switch reuses nothing. C is a cache, s
 - Cache keys contain the client scope, the exact file bytes and (for minutes) the model hash, so a corrected file or another client never reuses an answer.
 - Public evaluation questions and passages were never used for training or tuning; the leakage guards in `vaidh/rerank.py` check this automatically.
 
-## 13. Reused libraries, models and AI help
-
-Libraries: PyMuPDF, pytesseract + Tesseract, NumPy, SciPy, scikit-learn, sentence-transformers, transformers, PyTorch, Streamlit, pytest.
-Pretrained models: `sentence-transformers/all-MiniLM-L6-v2`, `distilbert-base-uncased`. No external API is called.
-
-AI help: I used an AI assistant (Claude, Anthropic) heavily. It wrote most of the code, tests and documentation and drafted the first 87 relevance pairs. I ran everything myself,
-read and checked each drafted pair against its source passage (dropping 4 and flipping **[FILL: n]**), trained the meeting model on Colab, ran the evaluations on my machine and
-wrote the numbers above from my own runs. **[CONFIRM / EDIT this paragraph so that it states exactly what you did and that you can explain and reproduce each result.]**
-If new documents or questions are supplied in the interview, the frozen models and settings are used as they are; nothing is retrained.

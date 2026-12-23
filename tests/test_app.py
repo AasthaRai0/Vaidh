@@ -88,9 +88,13 @@ def test_switching_client_clears_screen_and_hides_other_clients_data(app):
 def test_minutes_demo_and_model_unavailable_paths(app):
     click(app, "demo files")
     goto(app, "Meetings")
-    click(app, "Generate minutes")                                   # default role source = model -> unavailable here
-    assert any("MODEL_UNAVAILABLE" in e.value for e in app.error)
-    assert any("Limited result" in w.value for w in app.warning)
+    click(app, "Generate minutes")                                   # default role source = model
+    if (config.ARTIFACTS / "meeting" / "model").exists():
+        assert not any("MODEL_UNAVAILABLE" in e.value for e in app.error)
+        assert not any("Limited result" in w.value for w in app.warning)
+    else:
+        assert any("MODEL_UNAVAILABLE" in e.value for e in app.error)
+        assert any("Limited result" in w.value for w in app.warning)
     next(r for r in app.radio if r.label == "Role source").set_value("gold_demo").run()
     click(app, "Generate minutes")
     assert any("DEMO ONLY" in m.value for m in app.markdown)
