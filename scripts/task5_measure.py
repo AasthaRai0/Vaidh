@@ -142,7 +142,7 @@ if args.scaling:
         ext[key] = round(max(b[key], b[key] + slope(key) * (10 * 1_000_000 - b["words"])), 1)   # linear guess to 10M words; never below the measured 100% value (a negative slope is noise)
     report["scaling"] = {"points": sc, "linear_extrapolation_to_10M_words": ext,
                          "note": "linear fit between the 25% and 100% points; a straight-line guess, not a measurement"}
-(OUT / f"measure_{eng.dense.backend}.json").write_text(json.dumps(report, indent=1))
+(OUT / f"measure_{eng.dense.backend}.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
 L = [f"# Task 5 - search latency before/after ({backend}{' - ' + note if note else ''})", "",
      f"Operation: {report['operation']}.", f"Hardware: {report['hardware']['cpu']}, {report['hardware']['logical_cores']} logical cores, {report['hardware']['ram_gib']} GiB RAM, GPU: {report['hardware']['gpu']}; 1 process.",
      f"Corpus: {report['corpus']['records']} records, {report['corpus']['words']:,} words, {report['corpus']['passages']} passages. Index build: {report['index_build_seconds']} s. Units: ms per request.", "",

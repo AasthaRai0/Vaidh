@@ -27,7 +27,7 @@ class MeetingRoleModel:
             self.model = AutoModelForSequenceClassification.from_pretrained(self.dir).eval()
         except Exception as e:  # corrupted weights, missing torch, ...
             raise ModelUnavailable(f"Meeting model failed to load from {self.dir}: {e}") from e
-        meta = json.loads((self.dir / "meeting_meta.json").read_text())
+        meta = json.loads((self.dir / "meeting_meta.json").read_text(encoding="utf-8"))
         self.labels, self.max_len = meta["labels"], meta["max_len"]
 
     def predict(self, examples: list[Example], bs: int = 32) -> list[dict]:

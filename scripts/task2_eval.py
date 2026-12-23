@@ -122,7 +122,7 @@ for qid in GRAPH_CASES:
 rec = [d for d in rec if d != "statute-contract-extract"][:12] + ["statute-contract-extract"]
 graph = LawGraph(eng, rec); gr = GraphRetriever(graph)
 graph_report = {"records": rec, "n_records": len(rec), "summary": graph.summary(), "cases": {}}
-(OUT / "graph.json").write_text(json.dumps(graph.to_json(), ensure_ascii=False, indent=1))
+(OUT / "graph.json").write_text(json.dumps(graph.to_json(), ensure_ascii=False, indent=1), encoding="utf-8")
 for qid in GRAPH_CASES:
     q = Q[qid]; f = Filters.from_query(q); rf = refs[qid]
     case = {}
@@ -146,8 +146,8 @@ for qid in GRAPH_CASES:
 report = {"dense": cov["dense"], "coverage": cov, "matching_rule": "same document_id & text_sha256; overlap >= 50% of the shorter of passage/reference span (sensitivity column: 25%)",
           "petition_derivation": dq, "summary": summary, "per_query": rows, "reference_docs": reference_docs,
           "filter_checks": filter_demo, "graph": graph_report}
-(OUT / "task2_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str))
-(OUT / "answers.json").write_text(json.dumps(answers, ensure_ascii=False, indent=1, default=str))
+(OUT / "task2_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+(OUT / "answers.json").write_text(json.dumps(answers, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
 # ---------------------------------------------------------------- 5. human-readable results.md
 L = [f"# Task 2 results\n\nDense backend: **{cov['dense']['model']}** {backend_note}\n",

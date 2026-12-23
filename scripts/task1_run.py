@@ -16,7 +16,7 @@ from vaidh.corpus import load_documents, build_chunks, verify_chunks
 
 OUT = ARTIFACTS / "task1"
 OUT.mkdir(parents=True, exist_ok=True)
-req = json.loads((DATA / "required_inputs.json").read_text())
+req = json.loads((DATA / "required_inputs.json").read_text(encoding="utf-8"))
 report: dict = {"tesseract_languages": tesseract_languages()}
 
 # ------------------------------------------------------------------ 1. registry / identity

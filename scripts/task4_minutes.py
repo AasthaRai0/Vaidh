@@ -36,6 +36,6 @@ else:
         if s["role"] != s["label"]:
             print(f"  {s['span_id']} predicted {s['role']} (gold {s['label']}, conf {s['confidence']:.2f}): {s['text'][:70]}")
 m = generate_minutes(row["meeting_id"], MATTER_A, transcript, spans, source)
-(OUT / "minutes.json").write_text(json.dumps(m, ensure_ascii=False, indent=1))
+(OUT / "minutes.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
 (OUT / "minutes.md").write_text(render_markdown(m), encoding="utf-8")
 print(render_markdown(m)[:1500], "\n...\nwritten to", OUT)

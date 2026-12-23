@@ -96,7 +96,7 @@ check("diagnostics log identifies the failed step and holds no document text", a
 log["failures"] = {"unreadable": {k: f1[k] for k in ("error", "steps", "op_id")}, "model": {k: f2[k] for k in ("error", "steps", "op_id", "limited_result")}, "diagnostics_tail": diag}
 
 # ---------------------------------------------------------------- report
-(OUT / "dependability_report.json").write_text(json.dumps({"checks": checks, "details": log}, indent=1, ensure_ascii=False, default=str))
+(OUT / "dependability_report.json").write_text(json.dumps({"checks": checks, "details": log}, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
 L = ["# Task 5 - dependability scenarios", "", "| Check | Result | Detail |", "|---|---|---|"] + [f"| {c['check']} | {'PASS' if c['passed'] else 'FAIL'} | {str(c['detail'])[:150]} |" for c in checks]
 (OUT / "dependability_report.md").write_text("\n".join(L), encoding="utf-8")
 failed = [c for c in checks if not c["passed"]]

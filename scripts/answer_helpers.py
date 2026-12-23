@@ -110,7 +110,7 @@ def q6(a):
     say("    the ONE changed thing: training objective (pointwise logistic vs pairwise RankNet); features, data, L2 grid, optimiser identical (vaidh/rerank.py fit)")
     t2 = load("task2/task2_report.json", "python scripts/task2_eval.py")
     ref_docs = t2["reference_docs"][qid] if t2 else []
-    preds = [json.loads(l) for l in open(ARTIFACTS / "task3/predictions_public.jsonl")]
+    preds = [json.loads(l) for l in open(ARTIFACTS / "task3/predictions_public.jsonl", encoding="utf-8")]
     for d in ref_docs:
         rows = [p for p in preds if p["query_id"] == qid and p["chunk_id"].startswith(d + ":")]
         if rows:
@@ -140,7 +140,7 @@ def q8(a):
         for ci, cf in zip(i["per_class"], f["per_class"]):
             say(f"    {ci['label']:<21} F1 {ci['f1']:.2f} -> {cf['f1']:.2f}  (n={cf['support']})")
         pf = ARTIFACTS / "meeting/predictions_finetuned_public_eval.jsonl"; pi = ARTIFACTS / "meeting/predictions_initial_public_eval.jsonl"
-        fin = {(x["meeting_id"], x["span_id"]): x for x in map(json.loads, open(pf))}; ini = {(x["meeting_id"], x["span_id"]): x for x in map(json.loads, open(pi))}
+        fin = {(x["meeting_id"], x["span_id"]): x for x in map(json.loads, open(pf, encoding="utf-8"))}; ini = {(x["meeting_id"], x["span_id"]): x for x in map(json.loads, open(pi, encoding="utf-8"))}
         for k, x in fin.items():
             if "demand letter" in x["text"].lower():
                 say(f"- context example {k[1]}: {x['text']!r}  gold={x['gold']}  fine-tuned={x['pred']} ({x['confidence']:.2f})  initial={ini[k]['pred']}")
@@ -170,7 +170,7 @@ def q10(a):
     say("## Q10  optimisation: before/after time, RAM, runs, quality check, keep/reject")
     p = sorted((ARTIFACTS / "task5").glob("measure_*.json"))
     if not p: say("  !! run: python scripts/task5_measure.py --passes 5 --scaling"); return
-    r = json.loads(p[-1].read_text())
+    r = json.loads(p[-1].read_text(encoding="utf-8"))
     say(f"- file {p[-1].name}; {r['hardware']['cpu']}, {r['hardware']['logical_cores']} cores, {r['hardware']['ram_gib']} GiB, GPU {r['hardware']['gpu']}; backend {r['dense_backend']} {r['dense_backend_note']}")
     for x in r["rows"]: say(f"    {x['label']}: {x['requests']} requests, mean {x['mean_ms']} ms, median {x['median_ms']} ms")
     say(f"- median speed-up B/A x{r['speedup_median']['B_vs_A']}, C/A x{r['speedup_median']['C_vs_A']}; RAM {r['memory_mib']}")

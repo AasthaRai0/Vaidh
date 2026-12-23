@@ -19,10 +19,10 @@
   "records_requested": 13,
   "records_with_edges": 5,
   "section_nodes": {
-   "70": "70.Obligation of person enjoying benefit of non-gratuitous act.—",
-   "73": "73.Compensation for loss or damage caused by breach of contract.—",
-   "74": "74. Compensation for breach of contract where penalty stipulated for.—",
-   "75": "75.Party rightfully rescinding contract, entitled to compensation.—"
+   "70": "70.Obligation of person enjoying benefit of non-gratuitous act.â€”",
+   "73": "73.Compensation for loss or damage caused by breach of contract.â€”",
+   "74": "74. Compensation for breach of contract where penalty stipulated for.â€”",
+   "75": "75.Party rightfully rescinding contract, entitled to compensation.â€”"
   },
   "edges": 66,
   "mention_edges": 60,
@@ -42,7 +42,7 @@
    "document_id": "statute-contract-extract",
    "start": 448,
    "end": 512,
-   "text": "70.Obligation of person enjoying benefit of non-gratuitous act.—",
+   "text": "70.Obligation of person enjoying benefit of non-gratuitous act.â€”",
    "chunk_idx": 5392
   },
   {
@@ -53,7 +53,7 @@
    "document_id": "statute-contract-extract",
    "start": 1088,
    "end": 1126,
-   "text": "71.Responsibility of finder of goods.—",
+   "text": "71.Responsibility of finder of goods.â€”",
    "chunk_idx": 5392
   },
   {
@@ -64,7 +64,7 @@
    "document_id": "statute-contract-extract",
    "start": 1260,
    "end": 1358,
-   "text": "72. Liability of person to whom money is paid, or thing delivered, by mistake or under \ncoercion.—",
+   "text": "72. Liability of person to whom money is paid, or thing delivered, by mistake or under \ncoercion.â€”",
    "chunk_idx": 5393
   },
   {
@@ -75,7 +75,7 @@
    "document_id": "statute-contract-extract",
    "start": 1996,
    "end": 2061,
-   "text": "73.Compensation for loss or damage caused by breach of contract.—",
+   "text": "73.Compensation for loss or damage caused by breach of contract.â€”",
    "chunk_idx": 5394
   },
   {
@@ -86,7 +86,7 @@
    "document_id": "statute-contract-extract",
    "start": 11960,
    "end": 12030,
-   "text": "74. Compensation for breach of contract where penalty stipulated for.—",
+   "text": "74. Compensation for breach of contract where penalty stipulated for.â€”",
    "chunk_idx": 5404
   },
   {
@@ -97,7 +97,7 @@
    "document_id": "statute-contract-extract",
    "start": 15444,
    "end": 15511,
-   "text": "75.Party rightfully rescinding contract, entitled to compensation.—",
+   "text": "75.Party rightfully rescinding contract, entitled to compensation.â€”",
    "chunk_idx": 5407
   },
   {

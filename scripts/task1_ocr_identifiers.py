@@ -19,7 +19,7 @@ for key, rel, lang in (("controlled-ocr-en", "data/raw_pdfs/controlled_ocr_en_sc
         fixed, changes = repair_identifiers(p.text, latin)
         row |= {"repairs": changes, "cer_after": cer(fixed, ref)["cer"], "identifiers_after": identifier_check(fixed, ref), "text_after": fixed}
     rows.append(row)
-(ARTIFACTS / "task1" / "ocr_identifier_check.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
+(ARTIFACTS / "task1" / "ocr_identifier_check.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 for r in rows:
     print(r["doc"], "| CER", round(r["cer_before"], 4), "| ids preserved:", r["identifiers_before"]["ids_preserved"], "| lost:", r["identifiers_before"]["lost"])
     if "repairs" in r:

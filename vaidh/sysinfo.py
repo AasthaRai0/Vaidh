@@ -15,7 +15,7 @@ def rss_mib() -> float | None:
     except Exception:
         pass
     try:
-        with open("/proc/self/status") as f:
+        with open("/proc/self/status", encoding="utf-8") as f:
             for line in f:
                 if line.startswith("VmRSS:"):
                     return int(line.split()[1]) / 1024
@@ -36,7 +36,7 @@ def peak_rss_mib() -> float | None:
 def hardware() -> dict:
     cpu = platform.processor() or ""
     try:
-        with open("/proc/cpuinfo") as f:
+        with open("/proc/cpuinfo", encoding="utf-8") as f:
             cpu = next((l.split(":", 1)[1].strip() for l in f if l.startswith("model name")), cpu)
     except OSError:
         pass
@@ -46,7 +46,7 @@ def hardware() -> dict:
         ram = psutil.virtual_memory().total / 2**30
     except Exception:
         try:
-            with open("/proc/meminfo") as f:
+            with open("/proc/meminfo", encoding="utf-8") as f:
                 ram = int(next(l for l in f if l.startswith("MemTotal")).split()[1]) / 2**20
         except Exception:
             pass

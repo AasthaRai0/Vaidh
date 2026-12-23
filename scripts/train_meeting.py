@@ -170,7 +170,7 @@ def main():
 
     # ---------------- fine-tune: LR picked on dev macro-F1 only
     results = {}
-    with open(out / "training_log.jsonl", "w") as log:
+    with open(out / "training_log.jsonl", "w", encoding="utf-8") as log:
         for lr in [float(x) for x in args.lrs.split(",")]:
             run_dir = out / "runs" / f"lr_{lr:g}"
             best, ep = train_one(args, lr, tr_f, dv_f, dv_y, tok, device, run_dir, log)
@@ -193,12 +193,12 @@ def main():
         "run": {"args": vars(args), "device": str(device), "torch": torch.__version__, "transformers": transformers.__version__,
                 "python": platform.python_version(), "machine": platform.platform()},
     }
-    (out / "meeting_eval.json").write_text(json.dumps(report, indent=1))
+    (out / "meeting_eval.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     write_predictions(out / "predictions_initial_public_eval.jsonl", pe, init_pe)
     write_predictions(out / "predictions_finetuned_public_eval.jsonl", pe, ft_pe)
     write_predictions(out / "predictions_finetuned_dev.jsonl", dv, ft_dev)
     (out / "model" / "meeting_meta.json").write_text(json.dumps(
-        {"labels": LABELS, "left_chars": LEFT_CHARS, "right_chars": RIGHT_CHARS, "max_len": args.max_len}))
+        {"labels": LABELS, "left_chars": LEFT_CHARS, "right_chars": RIGHT_CHARS, "max_len": args.max_len}), encoding="utf-8")
     for name in ("initial_random_head", "fine_tuned"):
         m = report[name]["public_eval"]
         print(f"\n{name}: public_eval macro-F1={m['macro_f1']:.4f} accuracy={m['accuracy']:.4f}")

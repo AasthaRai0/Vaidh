@@ -22,7 +22,7 @@ ap.add_argument("--allow-dry-run", action="store_true")
 ap.add_argument("--pool", type=int, default=20)
 args = ap.parse_args()
 T3 = ARTIFACTS / "task3"; MD = T3 / "models"
-frozen = json.loads((MD / "FROZEN.json").read_text())
+frozen = json.loads((MD / "FROZEN.json").read_text(encoding="utf-8"))
 
 # ---- refuse to evaluate anything that changed after freezing
 bad = [n for n, m in frozen["models"].items() if sha256_file(MD / m["file"]) != m["sha256"]]
@@ -30,7 +30,7 @@ if bad or sha256_file(CHECKED / "reranker_pairs.jsonl") != frozen["dataset_sha25
     sys.exit(f"REFUSING: models {bad or ''} or the training dataset changed after freezing. Retrain (task3_train.py) before public evaluation.")
 if frozen["dry_run_unchecked_labels"] and not args.allow_dry_run:
     sys.exit("REFUSING: the frozen models were trained on UNCHECKED labels (dry run). Review the pairs and retrain.")
-scorers = {n: Scorer.from_json(json.loads((MD / m["file"]).read_text())) for n, m in frozen["models"].items()}
+scorers = {n: Scorer.from_json(json.loads((MD / m["file"]).read_text(encoding="utf-8"))) for n, m in frozen["models"].items()}
 
 docs = load_documents(); chunks = build_chunks(docs)
 eng = SearchEngine(docs, chunks, args.dense, args.model)
@@ -44,7 +44,7 @@ qtext = lambda q: dq["search_query"] if q["query_id"] == "Q10" else q["question"
 
 ORDERS = ["hybrid_original", "pointwise", "pairwise"]
 per_q, agg = [], {o: {"r": [], "m": [], "r25": [], "m25": []} for o in ORDERS}
-pred_f = open(T3 / "predictions_public.jsonl", "w")
+pred_f = open(T3 / "predictions_public.jsonl", "w", encoding="utf-8")
 for q in queries:
     f = Filters.from_query(q); rf = refs[q["query_id"]]
     res = eng.search(qtext(q), "hybrid", k=args.pool, filters=f)
@@ -78,11 +78,11 @@ summary = {o: {"mean_recall@5": mean(agg[o]["r"]), "mean_mrr@5": mean(agg[o]["m"
 report = {"preferred_by_validation": frozen["preferred"], "dense_backend": backend, "pool": f"Hybrid top-{args.pool}, filters on, graph off",
           "matching_rule": "same as Task 2 (>=50% overlap of shorter span; 25% sensitivity column)",
           "summary": summary, "per_question": per_q, "frozen": {n: m["sha256"] for n, m in frozen["models"].items()}}
-(T3 / "public_eval.json").write_text(json.dumps(report, indent=1))
+(T3 / "public_eval.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
 L = [f"# Task 3 - public evaluation (frozen models; preferred by validation: **{frozen['preferred']}**)\n", f"Dense backend: `{backend}`. Pool: Hybrid top-{args.pool}.\n",
      "| Question | pool recall | Hybrid R@5 / MRR@5 | Pointwise | Pairwise |", "|---|---|---|---|---|"]
 for r in per_q:
     L.append(f"| {r['query_id']} | {r['pool_recall@20']:.2f} | " + " | ".join(f"{r[o]['recall@5']:.2f} / {r[o]['mrr@5']:.2f}" for o in ORDERS) + " |")
 L.append("| **mean** | | " + " | ".join(f"**{summary[o]['mean_recall@5']:.3f} / {summary[o]['mean_mrr@5']:.3f}**" for o in ORDERS) + " |")
 L.append("| mean, 25% overlap (sensitivity) | | " + " | ".join(f"{summary[o]['mean_recall@5_sens25']:.3f} / {summary[o]['mean_mrr@5_sens25']:.3f}" for o in ORDERS) + " |")
-(T3 / "results.md").write_text("\n".join(L)); print("\n".join(L))
+(T3 / "results.md").write_text("\n".join(L), encoding="utf-8"); print("\n".join(L))

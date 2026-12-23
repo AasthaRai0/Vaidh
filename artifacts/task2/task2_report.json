@@ -23,9 +23,9 @@
    "model": "sentence-transformers/all-MiniLM-L6-v2",
    "dims": 384
   },
-  "build_seconds_total": 671.0,
-  "sparse_build_seconds": 1.2,
-  "dense_build_seconds": 639.8,
+  "build_seconds_total": 21.9,
+  "sparse_build_seconds": 1.1,
+  "dense_build_seconds": 0.0,
   "dense_backend_note": ""
  },
  "matching_rule": "same document_id & text_sha256; overlap >= 50% of the shorter of passage/reference span (sensitivity column: 25%)",
@@ -48,21 +48,21 @@
    "mean_mrr@5": 0.4533333333333333,
    "mean_recall@5_sensitivity_25pct": 0.8,
    "mean_mrr@5_sensitivity_25pct": 0.6,
-   "mean_latency_ms": 141.38791999866953
+   "mean_latency_ms": 117.75131998583674
   },
   "dense": {
    "mean_recall@5": 0.5,
    "mean_mrr@5": 0.325,
    "mean_recall@5_sensitivity_25pct": 0.6,
    "mean_mrr@5_sensitivity_25pct": 0.425,
-   "mean_latency_ms": 33.378390000143554
+   "mean_latency_ms": 36.51903999852948
   },
   "hybrid": {
    "mean_recall@5": 0.6,
    "mean_mrr@5": 0.41666666666666663,
    "mean_recall@5_sensitivity_25pct": 0.8,
    "mean_mrr@5_sensitivity_25pct": 0.5533333333333333,
-   "mean_latency_ms": 22.373099999094848
+   "mean_latency_ms": 17.701280012261122
   }
  },
  "per_query": [
@@ -815,10 +815,10 @@
    "records_requested": 13,
    "records_with_edges": 5,
    "section_nodes": {
-    "70": "70.Obligation of person enjoying benefit of non-gratuitous act.—",
-    "73": "73.Compensation for loss or damage caused by breach of contract.—",
-    "74": "74. Compensation for breach of contract where penalty stipulated for.—",
-    "75": "75.Party rightfully rescinding contract, entitled to compensation.—"
+    "70": "70.Obligation of person enjoying benefit of non-gratuitous act.â€”",
+    "73": "73.Compensation for loss or damage caused by breach of contract.â€”",
+    "74": "74. Compensation for breach of contract where penalty stipulated for.â€”",
+    "75": "75.Party rightfully rescinding contract, entitled to compensation.â€”"
    },
    "edges": 66,
    "mention_edges": 60,
@@ -896,7 +896,7 @@
     "graph_info": {
      "nodes_used": {
       "74": {
-       "heading": "74. Compensation for breach of contract where penalty stipulated for.—",
+       "heading": "74. Compensation for breach of contract where penalty stipulated for.â€”",
        "seed_support": 9
       }
      },
@@ -1258,11 +1258,11 @@
     "graph_info": {
      "nodes_used": {
       "73": {
-       "heading": "73.Compensation for loss or damage caused by breach of contract.—",
+       "heading": "73.Compensation for loss or damage caused by breach of contract.â€”",
        "seed_support": 2
       },
       "74": {
-       "heading": "74. Compensation for breach of contract where penalty stipulated for.—",
+       "heading": "74. Compensation for breach of contract where penalty stipulated for.â€”",
        "seed_support": 2
       }
      },
@@ -1643,7 +1643,7 @@
     "graph_info": {
      "nodes_used": {
       "74": {
-       "heading": "74. Compensation for breach of contract where penalty stipulated for.—",
+       "heading": "74. Compensation for breach of contract where penalty stipulated for.â€”",
        "seed_support": 1
       }
      },
@@ -1692,7 +1692,7 @@
       "document_id": "statute-contract-extract",
       "start": 11960,
       "end": 12030,
-      "evidence": "74. Compensation for breach of contract where penalty stipulated for.—"
+      "evidence": "74. Compensation for breach of contract where penalty stipulated for.â€”"
      }
     ],
     "answer_graph_on": {

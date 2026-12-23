@@ -3,7 +3,7 @@
   {
    "check": "duplicate upload is recognised",
    "passed": true,
-   "detail": "File bytes are identical (sha256 99f550c80981…) to 'statute_contract_source_hi.pdf'. Recor"
+   "detail": "File bytes are identical (sha256 99f550c80981â€¦) to 'statute_contract_source_hi.pdf'. Recor"
   },
   {
    "check": "before correction: reply date 28 March 2026",
@@ -116,7 +116,7 @@
    "decision": "IDENTICAL_UPLOAD",
    "document_id": "public-statute-contract-source-hi",
    "version_id": "v1",
-   "reason": "File bytes are identical (sha256 99f550c80981…) to 'statute_contract_source_hi.pdf'. Recorded 'statute_contract_source_hi_duplicate.pdf' as an alias; no new version.",
+   "reason": "File bytes are identical (sha256 99f550c80981â€¦) to 'statute_contract_source_hi.pdf'. Recorded 'statute_contract_source_hi_duplicate.pdf' as an alias; no new version.",
    "similarity": 1.0,
    "diff": [],
    "matched_filename": "statute_contract_source_hi.pdf",
@@ -336,16 +336,16 @@
      {
       "step": "hash_file",
       "status": "ok",
-      "seconds": 0.0305
+      "seconds": 0.0168
      },
      {
       "step": "extract_and_register",
       "status": "failed",
-      "seconds": 0.0138,
+      "seconds": 0.0104,
       "error_type": "ExtractionError"
      }
     ],
-    "op_id": "1e1eb408bd"
+    "op_id": "a4f9c60bb1"
    },
    "model": {
     "error": {
@@ -359,21 +359,21 @@
      {
       "step": "authorize_and_load_transcript",
       "status": "ok",
-      "seconds": 0.0017
+      "seconds": 0.001
      },
      {
       "step": "cache_lookup",
       "status": "ok",
-      "seconds": 0.0002
+      "seconds": 0.0001
      },
      {
       "step": "load_meeting_model",
       "status": "failed",
-      "seconds": 0.0055,
+      "seconds": 0.0065,
       "error_type": "ModelUnavailable"
      }
     ],
-    "op_id": "76e54e753d",
+    "op_id": "f43da99d3a",
     "limited_result": {
      "transcript_available": true,
      "turns": 12,
@@ -387,8 +387,8 @@
    },
    "diagnostics_tail": [
     {
-     "ts": "2026-12-23T01:28:18",
-     "op_id": "b2cf0b07d6",
+     "ts": "2026-12-23T10:04:53",
+     "op_id": "ca07b75d72",
      "operation": "read_transcript",
      "scope": "matter-b",
      "ok": false,
@@ -402,8 +402,8 @@
      "exception": "AccessDenied"
     },
     {
-     "ts": "2026-12-23T01:28:18",
-     "op_id": "217a3f224f",
+     "ts": "2026-12-23T10:04:53",
+     "op_id": "e624c92a00",
      "operation": "minutes",
      "scope": "matter-a",
      "ok": false,
@@ -427,8 +427,8 @@
      "exception": "AccessDenied"
     },
     {
-     "ts": "2026-12-23T01:28:18",
-     "op_id": "5e1a9097a6",
+     "ts": "2026-12-23T10:04:53",
+     "op_id": "cfec373133",
      "operation": "import_file",
      "scope": "matter-b",
      "ok": true,
@@ -439,18 +439,18 @@
       {
        "step": "hash_file",
        "status": "ok",
-       "seconds": 0.0048
+       "seconds": 0.0028
       },
       {
        "step": "extract_and_register",
        "status": "ok",
-       "seconds": 0.149
+       "seconds": 0.0649
       }
      ]
     },
     {
-     "ts": "2026-12-23T01:28:18",
-     "op_id": "1e1eb408bd",
+     "ts": "2026-12-23T10:04:53",
+     "op_id": "a4f9c60bb1",
      "operation": "import_file",
      "scope": "matter-a",
      "ok": false,
@@ -461,12 +461,12 @@
       {
        "step": "hash_file",
        "status": "ok",
-       "seconds": 0.0305
+       "seconds": 0.0168
       },
       {
        "step": "extract_and_register",
        "status": "failed",
-       "seconds": 0.0138,
+       "seconds": 0.0104,
        "error_type": "ExtractionError"
       }
      ],
@@ -478,8 +478,8 @@
      "exception": "ExtractionError"
     },
     {
-     "ts": "2026-12-23T01:28:19",
-     "op_id": "76e54e753d",
+     "ts": "2026-12-23T10:04:53",
+     "op_id": "f43da99d3a",
      "operation": "minutes",
      "scope": "matter-a",
      "ok": false,
@@ -491,17 +491,17 @@
       {
        "step": "authorize_and_load_transcript",
        "status": "ok",
-       "seconds": 0.0017
+       "seconds": 0.001
       },
       {
        "step": "cache_lookup",
        "status": "ok",
-       "seconds": 0.0002
+       "seconds": 0.0001
       },
       {
        "step": "load_meeting_model",
        "status": "failed",
-       "seconds": 0.0055,
+       "seconds": 0.0065,
        "error_type": "ModelUnavailable"
       }
      ],
@@ -513,8 +513,8 @@
      "exception": "ModelUnavailable"
     },
     {
-     "ts": "2026-12-23T01:28:19",
-     "op_id": "4e8af6b539",
+     "ts": "2026-12-23T10:04:53",
+     "op_id": "9d877519f7",
      "operation": "import_file",
      "scope": "matter-a",
      "ok": true,
@@ -525,12 +525,12 @@
       {
        "step": "hash_file",
        "status": "ok",
-       "seconds": 0.004
+       "seconds": 0.0018
       },
       {
        "step": "extract_and_register",
        "status": "ok",
-       "seconds": 0.0054
+       "seconds": 0.0014
       }
      ]
     }

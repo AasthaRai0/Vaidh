@@ -25,11 +25,23 @@ CITE: vaidh/pdfio.py extract_page + text_quality; vaidh/ner.py meaning_check; va
 CITE: vaidh/registry.py Registry.ingest / open_source | artifacts/task1/task1_report.json -> ingest_log; artifacts/task5/dependability_report.json -> details.revision
 
 ## Q3  Q05: first document IDs per method + counts
-  !! could not read the facts for Q3: UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 22558: invalid start byte
+- backend: sentence-transformers/all-MiniLM-L6-v2
+    sparse: first doc sc-4c4284c9c3e39208  (top3 ['sc-4c4284c9c3e39208', 'sc-d49d61fc4803b680', 'sc-71a194b827fe7b96']; R@5=1.0, MRR@5=1.0, relevant-doc rank=1)
+    dense : first doc sc-d49d61fc4803b680  (top3 ['sc-d49d61fc4803b680', 'sc-4c4284c9c3e39208', 'sc-cda23a965265eca6']; R@5=1.0, MRR@5=0.5, relevant-doc rank=2)
+    hybrid: first doc sc-4c4284c9c3e39208  (top3 ['sc-4c4284c9c3e39208', 'sc-d49d61fc4803b680', 'sc-71a194b827fe7b96']; R@5=1.0, MRR@5=1.0, relevant-doc rank=1)
+    reference doc(s): ['sc-4c4284c9c3e39208']
+- indexed: 244 records, 1,000,000 words, 5413 passages (Sparse and Dense identical)
 CITE: vaidh/search.py SparseIndex / DenseIndex / rrf / SearchEngine.coverage | artifacts/task2/results.md (first document IDs), task2_report.json -> coverage
 
 ## Q4  graph path + off/on averages
-  !! could not read the facts for Q4: UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 22558: invalid start byte
+- graph records (13): sc-796c056cd27c4167, sc-2438a5933b0f5db1, sc-26aa2adfaf277f30, sc-7e4e483983b04ca5, sc-20b8205f2493d30c, sc-03d72be4fab2889e, sc-1de9278f634d1c5c, sc-2844eb1ef658b157, sc-d49d61fc4803b680, sc-8b9e5a05744ade23, sc-1b274f17b9d58518, sc-c9e3cd8aff1778f3, statute-contract-extract
+    Q01: off R@5=1.00 MRR=0.33 | on(slots) 1.00/0.33 | on(equal RRF, ablation) 0.00/0.00
+    Q03: off R@5=1.00 MRR=1.00 | on(slots) 1.00/1.00 | on(equal RRF, ablation) 1.00/0.20
+    Q09: off R@5=1.00 MRR=0.50 | on(slots) 1.00/0.50 | on(equal RRF, ablation) 1.00/1.00
+- AVERAGES over ['Q01', 'Q03', 'Q09']: links off R@5 1.000 MRR 0.611; links on R@5 1.000 MRR 0.611
+- examined path (Q01):
+    chunk:sc-796c056cd27c4167:23483-24737 --mentions--> law:contract-act:74  [sc-796c056cd27c4167 chars 23483-23640, inferred_from_document]  "The measure of damages in the case of breach of a stipulation by way of penalty is by s. 7"
+    law:contract-act:74 --mentioned_in--> chunk:sc-796c056cd27c4167:26966-27980  [sc-796c056cd27c4167 chars 27562-27841, inferred_from_document]  "In Natesa Aiyar v. Appavu Padeyschi (1), the Madras High Court seems to have held that s. "
 CITE: vaidh/graph.py LawGraph / GraphRetriever.expand; vaidh/search.py graph_mode | artifacts/task2/task2_report.json -> graph.cases, artifacts/task2/graph.json
 
 ## Q5  one hard-negative training row
@@ -47,7 +59,8 @@ CITE: vaidh/rerank.py validate_dataset / public_blocklist (called in scripts/tas
     pointwise        Recall@5=0.500  MRR@5=0.420   (25%-overlap sensitivity: 0.800/0.620)
     pairwise         Recall@5=0.500  MRR@5=0.420   (25%-overlap sensitivity: 0.800/0.603)
     the ONE changed thing: training objective (pointwise logistic vs pairwise RankNet); features, data, L2 grid, optimiser identical (vaidh/rerank.py fit)
-  !! could not read the facts for Q6: UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 22558: invalid start byte
+- Q05, document sc-4c4284c9c3e39208: best passage rank Hybrid=1, pointwise=1, pairwise=1 (of a 20-passage pool)
+  artifact: artifacts/task3/predictions_public.jsonl, artifacts/task3/results.md, training_log.jsonl (validation runs)
 CITE: vaidh/rerank.py fit (objective); scripts/task3_eval_public.py | artifacts/task3/results.md, public_eval.json, predictions_public.jsonl
 
 ## Q7  fixed 28 March statement: original vs corrected evidence; stored missing date
@@ -83,7 +96,15 @@ CITE: vaidh/claims.py ClaimChecker.check; vaidh/payments.py FieldValue | artifac
 CITE: scripts/train_meeting.py; vaidh/meeting_data.py format_input; vaidh/minutes.py generate_minutes / link_later | artifacts/meeting/meeting_eval.json, predictions_*.jsonl, artifacts/task4/matter-a/minutes.json
 
 ## Q9  A's current reply date + old citation; B's invoice answer; enforcing code
-  !! could not read the facts for Q9: UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 148: invalid start byte
+- A: current reply date after selecting v2 = 30 March 2026 (before: 28 March 2026); old citation still shows 'It states that INR 480,000 was paid on 28 March 2026.'; notice: A newer copy exists (v2); this link still shows the original v1 wording. Current selection: v2.
+- B asked about INV-2026-017: documents used ['matter-b-private-note', 'matter-b-response']
+    invoice amount 480,000 - Malabar Trading has a supplier dispute with Coastal Devices concerning invoice INV-2026-01
+    invoice amount 480,000 - Coastal Devices responds to Malabar Trading concerning invoice INV-2026-017 for INR 480,00
+    matter-b-private-note amount_paid: INR 160,000 (statement in private_note.pdf)
+    matter-b-private-note payment_date: 7 April 2026 (statement in private_note.pdf)
+    matter-b-response amount_paid: INR 160,000 (respondent (reply))
+    matter-b-response payment_date: 7 April 2026 (respondent (reply))
+- code: vaidh/workspace.py (every method takes the scope; ScopedCache._path/get; get_transcript/minutes check requester) + vaidh/registry.py (_check_scope -> AccessDenied); tests/test_task5.py; artifact artifacts/task5/dependability_report.md (22 checks)
 CITE: vaidh/workspace.py Workspace / ScopedCache; vaidh/registry.py _check_scope (AccessDenied) | artifacts/task5/dependability_report.json -> details.revision, details.invoice_b
 
 ## Q10  optimisation: before/after time, RAM, runs, quality check, keep/reject

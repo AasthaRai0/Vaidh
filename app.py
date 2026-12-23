@@ -64,7 +64,7 @@ def get_graph():
     from vaidh.graph import GraphRetriever, LawGraph
     eng, _, _ = get_engine()
     gj = config.ARTIFACTS / "task2" / "graph.json"
-    ids = json.loads(gj.read_text())["record_ids"] if gj.exists() else \
+    ids = json.loads(gj.read_text(encoding="utf-8"))["record_ids"] if gj.exists() else \
         ["sc-796c056cd27c4167", "sc-2438a5933b0f5db1", "sc-26aa2adfaf277f30", "sc-7e4e483983b04ca5", "sc-a2ed0c333c005b26", "statute-contract-extract"]
     return GraphRetriever(LawGraph(eng, ids))
 
@@ -73,12 +73,12 @@ def load_rerankers(eng):
     p = config.ARTIFACTS / "task3" / "models" / "FROZEN.json"
     if not p.exists():
         return None, "No frozen rerankers found (run scripts/task3_train.py)."
-    fr = json.loads(p.read_text())
+    fr = json.loads(p.read_text(encoding="utf-8"))
     backend = f"{eng.dense.backend}:{eng.dense.model_name if eng.dense.backend == 'st' else 'lsa'}"
     if fr["dense_backend"] != backend:
         return None, f"Rerankers were trained with '{fr['dense_backend']}' but this app uses '{backend}'."
     from vaidh.rerank import Scorer
-    sc = {n: Scorer.from_json(json.loads((p.parent / m["file"]).read_text())) for n, m in fr["models"].items()}
+    sc = {n: Scorer.from_json(json.loads((p.parent / m["file"]).read_text(encoding="utf-8"))) for n, m in fr["models"].items()}
     return {"scorers": sc, "preferred": fr["preferred"], "dry_run": fr["dry_run_unchecked_labels"]}, ""
 
 
@@ -387,7 +387,7 @@ else:
         st.write(f"Hardware: {hw['cpu']}, {hw['logical_cores']} logical cores, {hw['ram_gib']} GiB RAM, GPU: {hw['gpu']}. Single process.")
         saved = sorted((config.ARTIFACTS / "task5").glob("latency_*.md"))
         if saved:
-            st.markdown(saved[-1].read_text())
+            st.markdown(saved[-1].read_text(encoding="utf-8"))
         else:
             st.write("No saved measurement yet - run `python scripts/task5_measure.py` or use the live check below.")
         st.subheader("Live check (2 passes over the ten public questions, this machine)")
@@ -449,7 +449,7 @@ else:
     with t4:
         saved = sorted((config.ARTIFACTS / "task5").glob("measure_*.json"))
         if saved:
-            d = json.loads(saved[-1].read_text())
+            d = json.loads(saved[-1].read_text(encoding="utf-8"))
             if "scaling" in d:
                 st.dataframe(d["scaling"]["points"])
                 st.write("Linear extrapolation to 10M words:", d["scaling"]["linear_extrapolation_to_10M_words"])

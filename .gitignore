@@ -10,6 +10,7 @@ __pycache__/
 *.pt
 *.bin
 *.pth
+*.bak
 
 # Smoke test & intermediate training runs
 artifacts/meeting_smoke/

@@ -35,7 +35,7 @@ v = validate_dataset(rows, require_checked=not args.allow_unchecked)
     "checking_method": "AI-suggested labels; each row's passage read in context by the student via scripts/task3_review.py "
                        "(row.checked, review_action, checked_at recorded)",
     "families_train": sorted({r["family_id"] for r in rows if r["split"] == "train"}),
-    "families_validation": sorted({r["family_id"] for r in rows if r["split"] == "validation"})}, indent=1))
+    "families_validation": sorted({r["family_id"] for r in rows if r["split"] == "validation"})}, indent=1), encoding="utf-8")
 if not v["ok"]:
     sys.exit("DATASET NOT VALID:\n" + "\n".join(v["errors"][:15] + v["requirement_gaps"]))
 if args.allow_unchecked:
@@ -61,7 +61,7 @@ tr = [r for r in rows if r["split"] == "train"]; va = [r for r in rows if r["spl
 Xtr, ytr, qtr, _ = stack(tr); Xva, yva, qva, rva = stack(va); Xall, yall, qall, _ = stack(rows)
 
 grid = [float(x) for x in args.l2_grid.split(",")]
-log = open(OUT / "training_log.jsonl", "w")
+log = open(OUT / "training_log.jsonl", "w", encoding="utf-8")
 best = {}
 for obj in ("pointwise", "pairwise"):
     for l2 in grid:
@@ -81,7 +81,7 @@ selection = {"preferred_configuration": pref, "rule": "highest validation mean M
                             "val_pairwise_acc": float(best[o][3]["pairwise_accuracy"])} for o in best},
              "validation_questions": sorted(set(qva)), "validation_is_small": f"{len(set(qva))} questions - differences below ~0.1 MRR are noise"}
 print("\nPREFERRED (by validation):", pref, selection["chosen"])
-with open(OUT / "validation_predictions.jsonl", "w") as f:
+with open(OUT / "validation_predictions.jsonl", "w", encoding="utf-8") as f:
     for obj in best:
         s = best[obj][2].score(Xva)
         for r, sc_ in zip(rva, s):
@@ -93,8 +93,8 @@ frozen = {"dense_backend": backend, "created": datetime.datetime.now().isoformat
 for obj in ("pointwise", "pairwise"):
     sc, info = fit(Xall, yall, qall, obj, best[obj][1], backend, meta={"trained_on_rows": len(yall), "dataset_sha256": frozen["dataset_sha256"]})
     p = OUT / "models" / f"reranker_{obj}.json"
-    p.write_text(json.dumps(sc.to_json(), indent=1))
+    p.write_text(json.dumps(sc.to_json(), indent=1), encoding="utf-8")
     frozen["models"][obj] = {"file": p.name, "sha256": sha256_file(p), "l2": best[obj][1], **info}
-(OUT / "selection.json").write_text(json.dumps(selection, indent=1))
-(OUT / "models" / "FROZEN.json").write_text(json.dumps(frozen, indent=1))
+(OUT / "selection.json").write_text(json.dumps(selection, indent=1), encoding="utf-8")
+(OUT / "models" / "FROZEN.json").write_text(json.dumps(frozen, indent=1), encoding="utf-8")
 print("\nfrozen:", json.dumps({k: v["sha256"][:12] for k, v in frozen["models"].items()}), "| next: python scripts/task3_eval_public.py")

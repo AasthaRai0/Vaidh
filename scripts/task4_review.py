@@ -79,7 +79,7 @@ md += ["", f"Accuracy {score['accuracy']:.1%} ({score['correct']}/9) | false acc
        "**Limitation:** the rules were written after reading these nine claims, so 9/9 is optimistic; the checker handles templated "
        "'<party> says/states that ...' wording and falls back to needs_review otherwise (see tests/test_task4.py for 14 extra claims)."]
 # ---------------------------------------------------------------- reference CHECK (never used to fill the app)
-ref = json.load(open(DATA / "references/review_example.json"))
+ref = json.load(open(DATA / "references/review_example.json", encoding="utf-8"))
 chk = []
 for f in ref["fields"]:
     for side, d in (("petition", pet), ("response_v1", doc_payment("matter-a-response", "v1", "reply")[0])):
@@ -88,6 +88,6 @@ for f in ref["fields"]:
                     "match": (got.value if got.state == "asserted" else None) == f[side]["value"]})
 report["reference_check"] = chk
 print("reference check:", sum(c["match"] for c in chk), "/", len(chk), "fields match")
-(OUT / "review_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str))
+(OUT / "review_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 (OUT / "review_report.md").write_text("\n".join(md), encoding="utf-8")
 print("\n".join(md[-12:]))

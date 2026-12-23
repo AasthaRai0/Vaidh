@@ -47,7 +47,7 @@ else:
     chk("FAIL", "reranker pairs file exists", False)
 fz = ARTIFACTS / "task3" / "models" / "FROZEN.json"
 if fz.exists():
-    f = json.loads(fz.read_text())
+    f = json.loads(fz.read_text(encoding="utf-8"))
     ok = all(hashlib.sha256((fz.parent / m["file"]).read_bytes()).hexdigest() == m["sha256"] for m in f["models"].values())
     chk("FAIL", "both reranker configurations frozen and unchanged", ok and not f["dry_run_unchecked_labels"], f"dry_run={f['dry_run_unchecked_labels']}, backend={f['dense_backend']}")
     chk("WARN", "reranker trained with the neural Dense backend (not the LSA fallback)", f["dense_backend"].startswith("st:"), f["dense_backend"])
@@ -61,7 +61,7 @@ for n in need:
 mm = ARTIFACTS / "meeting" / "model"
 chk("WARN", "meeting model folder exists locally", mm.exists())
 if (ARTIFACTS / "task2" / "task2_report.json").exists():
-    d = json.loads((ARTIFACTS / "task2" / "task2_report.json").read_text())["dense"]["model"]
+    d = json.loads((ARTIFACTS / "task2" / "task2_report.json").read_text(encoding="utf-8"))["dense"]["model"]
     chk("FAIL", "Task 2 Dense numbers come from a neural model, not the LSA fallback", "NOT a neural" not in d, d)
 if list((ARTIFACTS / "task5").glob("latency_*.md")):
     chk("WARN", "Task 5 latency measured with the neural backend", any("lsa" not in p.name for p in (ARTIFACTS / "task5").glob("latency_*.md")))
@@ -89,7 +89,7 @@ pat = re.compile(r"(sk-[A-Za-z0-9]{20,}|api[_-]?key\s*[:=]\s*['\"]?[A-Za-z0-9]{1
 hits = []
 for p in files:
     if p.suffix in (".py", ".md", ".txt", ".json", ".jsonl", ".toml", ".cfg", ".yml", ".yaml", ".env") and p.stat().st_size < 3_000_000:
-        m = pat.search(p.read_text(errors="ignore"))
+        m = pat.search(p.read_text(errors="ignore", encoding="utf-8"))
         if m: hits.append(f"{p.relative_to(ROOT)}: {m.group()[:20]}...")
 chk("FAIL", "no API keys / passwords in files to be zipped", not hits, "; ".join(hits[:3]))
 
