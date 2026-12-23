@@ -1,192 +1,243 @@
-# Vaidh - local legal workspace (Applied AI Developer Assignment, Exploration Lab IIT Kanpur)
+# Vaidh - a local legal workspace
 
-Vaidh is a local app for a lawyer who works with several clients. It reads PDFs (native text and OCR, English and Hindi), keeps every extracted
-value linked to its exact source, searches a 244-record legal library (Sparse / Dense / Hybrid search, a law-section graph, a trained
-reranker, short cited answers), compares the two parties' payment statements and checks claims against their cited passages, labels the
-role of every sentence in a meeting and writes minutes, and keeps each client's files, transcripts, minutes and cached results separate.
-Everything runs on one computer. No paid API, no personal account, no key is needed.
+*Applied AI Developer Assignment - Exploration Lab, IIT Kanpur.* Repository: https://github.com/AasthaRai0/Vaidh
 
-Repository (optional): https://github.com/AasthaRai0/Vaidh &nbsp;<!-- delete this line if the repository is private -->
+---
 
-> Items written as **[FILL: ...]** are things only the author can measure or confirm. Replace each one before submitting.
+## 1. In simple words (read this first)
 
-## 1. What works, what does not (read this first)
+**The problem.** A lawyer has several clients. For each client there are PDFs (petitions, replies, notes), a meeting transcript, and a big library of
+court judgments and law texts to search. Four things go wrong easily: a scanned PDF is read badly, the lawyer cannot find the right judgment,
+two documents say different things about a payment, and one client's private file leaks into another client's work.
 
-| Task | Done | Not done / known limits |
-|---|---|---|
-| 1 Documents | Native text + OCR with word boxes; Hindi legacy-font detection; rule-based NER; duplicate / corrected-copy registry with version-pinned links; exact-offset chunking | Hindi OCR can damage reference IDs (repaired by a second English pass, see section 11); NER rules were tuned on the same documents they were scored on |
-| 2 Search + graph | Sparse (BM25), Dense (all-MiniLM-L6-v2), Hybrid (rank fusion); filters; extractive cited answers; law-section graph | Passage-level scores are lower than document-level scores because a reference passage can straddle two chunks; the graph did not help on every question (section 11) |
-| 3 Reranker | 83 human-checked pairs; two configurations (pointwise, pairwise) with one-change ablation; frozen before public evaluation | On the public cases the reranker did **not** improve Recall@5 (section 10); validation set is only a few questions |
-| 4 Review + meetings | Payment comparison, claim checker, fine-tuned 12-role model, minutes | Minutes are only as good as the predicted roles: on Client A's meeting 29 of 45 predicted roles match the supplied labels (section 11) |
-| 5 Dependability | Client separation, corrected-reply selection, one measured optimisation, failure handling | Separation is software scoping, not security |
+**What Vaidh does.** It is a small app that runs on one computer (no internet service, no paid API) and helps with exactly these things:
 
-## 2. Requirements
+1. **Reads PDFs** - normal text or scanned pages (English and Hindi) - and remembers where every amount, date and name came from, so one click shows it highlighted on the original page.
+2. **Searches 244 legal records (1,000,000 words)** in three ways (keywords, meaning, and both together), applies court/date filters, and writes a short answer that quotes its sources.
+3. **Compares two documents.** For a petition and a reply it shows *payment status, amount received, date of payment* side by side. If a document does not say the date, the app shows **"missing"** and never guesses.
+4. **Checks claims.** Given a sentence like "The reply says INR 480,000 was paid on 28 March" and the passage that is supposed to prove it, it says *supported*, *unsupported* or *needs review* - and explains why.
+5. **Understands meetings.** A trained model labels every sentence of a meeting (decision, action item, deadline, risk...) and the app turns that into minutes. An owner or deadline is written only if the meeting actually said it.
+6. **Keeps clients apart.** Client A's files, transcript, minutes and saved results cannot be opened from Client B's folder.
 
-- Operating system I used: Windows (PowerShell). Also works on Linux / macOS. Python **[FILL: e.g. 3.11]**.
-- Hardware I used: Intel CPU, 12 logical cores, 15.7 GiB RAM, **no GPU** on the laptop. The meeting model was trained on a Google Colab **Tesla T4 (15 GiB)**.
-  A GPU is optional (it only speeds up embedding and training). Process memory after the search benchmark: about 620 MiB (the true peak is not reported on Windows without `psutil`).
-- **Tesseract OCR with Hindi data** must be installed and on `PATH`
-  - Windows: installer from UB-Mannheim, tick "Hindi" under additional languages, then check `tesseract --list-langs` shows `hin`
-  - Ubuntu: `sudo apt install tesseract-ocr tesseract-ocr-hin`  |  macOS: `brew install tesseract tesseract-lang`
-- Downloads (internet needed once, offline afterwards): `sentence-transformers/all-MiniLM-L6-v2` (about 90 MB), `distilbert-base-uncased` (about 260 MB, only to retrain the meeting model), Python packages **[FILL: about N GB]**.
-- Not needed: any API key, paid service or account.
+**A small example from the demo data.** Client A's lawyer uploads the petition and the reply. The reply is later corrected (a new file says the payment was on *30 March*, not *28 March*).
+The app stores both copies, lets the lawyer choose the corrected one as "current", and shows 30 March. An old citation that pointed to the first reply still opens the old sentence
+(28 March) and shows a note: "a newer copy exists". Then the lawyer switches to Client B and asks about the same invoice number: the answer uses only Client B's files.
 
-## 3. Install
+## 2. How it fits together
 
-```bash
-python -m venv .venv
-source .venv/bin/activate            # Windows PowerShell:  .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt      # optional: pip install psutil   (peak-RAM figure on Windows)
+```
+ PDF file --> read text (normal or OCR) --> registry: is it a duplicate? a corrected copy? --> split into passages
+                                                                                               |
+ Legal library (244 records) ----> passages ----> Keyword search + Meaning search + Both ----> (law-section graph, trained reranker) ----> short cited answer
+ Client documents ---------------> payment comparison ---> claim checker
+ Meeting transcript -------------> role model (DistilBERT) ---> minutes
+ Everything a client sees or saves goes through one "Workspace" that knows which client folder is selected, caches safely, and turns failures into clear messages.
 ```
 
-**Windows only - text encoding.** Windows defaults to cp1252 for text files, which breaks the JSON reports (Hindi text, dashes). Do one of:
-`$env:PYTHONUTF8=1` in the PowerShell window before running anything (`set PYTHONUTF8=1` in cmd), **or** run `python scripts/fix_encoding.py`
-once (it adds `encoding="utf-8"` to the file reads/writes; keeps `.bak` backups; safe to run twice).
-If you see `UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97`, delete the affected file under `artifacts/` and rerun its script.
-
-## 4. Where to put the supplied data (it is not included in this ZIP)
-
-Unzip the student pack so that `Applied_AI_Student_Pack/data/...` sits next to this README, or point to it:
-`export VAIDH_PACK=/path/to/Applied_AI_Student_Pack` (PowerShell: `$env:VAIDH_PACK="C:\path\to\Applied_AI_Student_Pack"`).
-
-## 5. Run order and preparation time
-
-Times are from my machine **[FILL / confirm each one]**.
-
-| Step | Command | Time | Writes |
-|---|---|---|---|
-| Tests | `pytest -q tests` | [FILL] | - |
-| Task 1 | `python scripts/task1_run.py` then `python scripts/task1_ocr_identifiers.py` | [FILL] | `artifacts/task1/` |
-| Indexes + Task 2 | `python scripts/task2_eval.py` | [FILL] first run embeds 5,413 passages, later runs reuse the cache | `artifacts/task2/` |
-| Verify relevance labels | `python scripts/task3_review.py` | [FILL] (I read every row) | `data_checked/reranker_pairs.jsonl` |
-| Reranker training (freezes both models) | `python scripts/task3_train.py` | [FILL] | `artifacts/task3/models/` |
-| Reranker public evaluation | `python scripts/task3_eval_public.py` | [FILL] | `artifacts/task3/results.md` |
-| Meeting model | `python scripts/train_meeting.py` | about 66 s per epoch on a T4, 11 epochs in total (two learning rates) | `artifacts/meeting/` |
-| Task 4 | `python scripts/task4_review.py` and `python scripts/task4_minutes.py` | [FILL] | `artifacts/task4/` |
-| Task 5 | `python scripts/task5_dependability.py` and `python scripts/task5_measure.py --passes 5 --scaling` | [FILL] | `artifacts/task5/` |
-| Facts for the written answers | `python scripts/answer_helpers.py all` | seconds | `artifacts/answer_facts.md` |
-| Submission check | `python scripts/preflight_and_zip.py --run-tests` | [FILL] | - |
-
-## 6. Run the app
-
-```bash
-streamlit run app.py
-```
-Sidebar: pick the client folder, press **Load assignment demo files** (Client A: petition, reply v1, meeting; Client B: private note, response), then
-**Import corrected reply** to add `response_v2.pdf`. Screens: Documents, Library search, Review, Meetings, Dependability.
-`VAIDH_DENSE=lsa streamlit run app.py` (PowerShell: `$env:VAIDH_DENSE="lsa"; streamlit run app.py`) forces an offline TF-IDF+SVD stand-in for Dense search; the app shows a warning whenever it is active, and no reported number uses it.
-
-## 7. Reproduce the rerankers, the ablation and the meeting model
-
-- **Rerankers.** `python scripts/task3_train.py` trains two configurations on the checked pairs: **pointwise** (logistic loss per row) and **pairwise**
-  (RankNet loss on relevant-vs-irrelevant pairs of one question). The ablation changes only this objective; features, data, L2 grid and optimiser are identical.
-  The L2 strength of each is chosen on held-out case families by validation MRR@5; both are then retrained on all checked rows and frozen:
-  `artifacts/task3/models/reranker_pointwise.json`, `reranker_pairwise.json`, `FROZEN.json` (sha256 of both models and of the dataset).
-  `python scripts/task3_eval_public.py` refuses to run if a model or the dataset changed after freezing. To rerun the ablation, rerun those two commands.
-  Pairs: `data_checked/reranker_pairs.jsonl` - 87 AI-drafted rows, I verified each against its source passage, **4 were dropped** (83 remain) and **[FILL: n] labels were flipped**.
-- **Meeting model.** `python scripts/train_meeting.py` fine-tunes `distilbert-base-uncased` as a 12-role span classifier. Smoke test:
-  `python scripts/train_meeting.py --limit_meetings 6 --epochs 1 --lrs 5e-5 --out artifacts/meeting_smoke`.
-  Initial (random 12-way head) vs fine-tuned scores, per-class precision/recall/F1, training log and predictions are in `artifacts/meeting/`.
-  Weights: **[FILL: "included in this ZIP at artifacts/meeting/model" OR "hosted at <link>; download and unzip to artifacts/meeting/model"]**.
-
-## 8. Reset the demo, re-run the checks
-
-`python scripts/reset_demo.py` clears client folders, caches, diagnostics and the app workspace (it keeps source code, your reviewed labels and the data pack;
-`--all` also deletes generated artifacts after asking). `pytest -q tests` runs the test suite (it passed in full on the development environment, **[FILL: N passed on my machine]**).
-`python scripts/task5_dependability.py` runs the 22 scenario checks (corrected reply, client switch, failures).
-
-## 9. Code map
-
-| File | Purpose |
-|---|---|
-| `vaidh/pdfio.py`, `ner.py`, `ocrcheck.py` | text + OCR with word boxes, entity rules, identifier check/repair after OCR |
-| `vaidh/registry.py`, `corpus.py` | document identity and versions, exact-offset chunks |
-| `vaidh/search.py`, `answer.py`, `graph.py` | Sparse/Dense/Hybrid, cited answers, law-section graph |
-| `vaidh/rerank.py` | checked-pair validation (leakage guards), features, two scorers |
-| `vaidh/payments.py`, `claims.py` | payment fields and comparison, claim-vs-passage checker |
-| `vaidh/meeting_data.py`, `meeting_model.py`, `minutes.py` | meeting input format, model loading, minutes rules |
-| `vaidh/workspace.py`, `fastpath.py`, `sysinfo.py` | client scoping + cache + diagnostics, the optimisation, hardware/RAM helpers |
-| `app.py` | Streamlit UI |
-| `scripts/` | one script per task, `answer_helpers.py`, `preflight_and_zip.py`, `reset_demo.py`, `fix_encoding.py` |
-| `tests/` | unit, scenario and headless UI tests |
-
-## 10. Results (from my own runs)
-
-These numbers come from the files in `artifacts/`. Public-evaluation metrics use the matching rule in section 12.
-
-**Task 1.** 244 records, 1,000,000 words, 5,413 passages, 0 offset errors. English scan: CER 0.0 (exact 0.0063), "NOT fully paid" preserved.
-Hindi scan: CER 0.013; reference ID damaged by OCR; after the English-pass repair CER 0.0 and the ID is preserved.
-Hindi Act page 2: native text rejected (6.6% of words start with a vowel sign, expected about 0%), OCR used.
-NER on 63 hand-written gold entities: micro F1 1.0 (optimistic: rules and gold list come from the same documents).
-
-**Task 2** (10 public questions, all 244 records, Dense = all-MiniLM-L6-v2). **[FILL from artifacts/task2/results.md]**
-
-| Method | mean Recall@5 | mean MRR@5 |
+| Part (assignment task) | In plain words | Main files |
 |---|---|---|
-| Sparse | [FILL] | [FILL] |
-| Dense | [FILL] | [FILL] |
-| Hybrid | [FILL] | [FILL] |
+| 1. Documents | Read PDFs, find amounts/dates/laws, detect duplicates and corrected copies, cut the library into passages | `vaidh/pdfio.py`, `ner.py`, `ocrcheck.py`, `registry.py`, `corpus.py` |
+| 2. Search | Keyword search (BM25), meaning search (embeddings), both together (rank fusion), filters, cited answers, a graph linking judgments to law sections | `vaidh/search.py`, `answer.py`, `graph.py` |
+| 3. Reranker | A small trained model that re-orders the top 20 search results; two versions compared | `vaidh/rerank.py`, `scripts/task3_*.py` |
+| 4. Review + meetings | Payment comparison, claim checker, meeting-role model, minutes | `vaidh/payments.py`, `claims.py`, `minutes.py`, `meeting_*.py` |
+| 5. Dependability | Client separation, corrected-reply selection, one speed-up, clear error handling | `vaidh/workspace.py`, `fastpath.py`, `app.py` |
 
-Graph (Q01, Q03, Q09), links off vs on: **[FILL]**.
+## 3. The app - five screens (`streamlit run app.py`)
 
-**Task 3** (Hybrid top-20 reordered, public cases, frozen models, preferred by validation: **pointwise**).
+- **Documents** - upload a PDF, see if it is a duplicate / corrected copy, choose which copy is "current", click an amount or date and see it highlighted on the page.
+- **Library search** - type a question, pick keyword / meaning / both, set court and date filters, optionally turn on the graph and the trained reranker, and press "Write a cited answer".
+- **Review** - the payment table (petition vs reply), open the evidence sentence, check the nine sample claims, or ask "what do this client's files say about invoice INV-2026-017?".
+- **Meetings** - generate minutes for Client A's meeting from the trained model's predictions. Every line links to the exact transcript sentence.
+- **Dependability** - measure speed and memory live, simulate a damaged PDF and a missing model (clear error + diagnostics), try to read the other client's data (refused).
 
-| Order | mean Recall@5 | mean MRR@5 | at 25% overlap (sensitivity) |
+## 4. Results (all numbers come from my own runs, files are in `artifacts/`)
+
+Setup: Windows laptop, Python 3.11.9, Intel CPU with 12 logical cores, 15.7 GiB RAM, no GPU. The meeting model was trained on a Google Colab Tesla T4.
+Search "meaning" model: `all-MiniLM-L6-v2`. Test status: **89 tests pass** on my laptop (about 2.5 minutes). The submission check (`preflight_and_zip.py`) shows 0 failures.
+
+### 4.1 Reading documents (Task 1)
+| What was measured | Result | What it means |
+|---|---|---|
+| Library indexed | 244 of 244 records, 1,000,000 words, 5,413 passages, 0 offset errors | Every passage can be traced back to its exact place in the source text |
+| English scan (OCR) | error rate 0.0000 (0.0063 before ignoring spaces); "NOT fully paid" and the amounts survived | The scan was read perfectly for meaning |
+| Hindi scan (OCR) | error rate 0.0130, but the reference number `OCR-2026-004` was damaged (`0(7९-2026-004`) | A low error rate can hide one wrong ID. A second English-only OCR pass repairs it (error rate 0.0000) |
+| Hindi law page 2 | the built-in text of the PDF was rejected: 6.6% of Hindi words began with a vowel sign (should be about 0%), so OCR was used | Some PDFs look fine but contain wrong letters; the app notices |
+| Duplicate / corrected copy | Hindi duplicate PDF: *identical upload* (same SHA-256 `99f550c80981...`). `response_v2.pdf`: *corrected copy* (91% similar text, 28 March changed to 30 March) | Duplicates are not stored twice; corrections become a new version and the old one is kept |
+
+### 4.2 Searching the library (Task 2) - 10 public questions
+| Method | Recall@5 | MRR@5 | Same, with a looser overlap rule (25%) |
 |---|---|---|---|
-| Hybrid (original) | 0.600 | 0.417 | 0.800 / 0.553 |
+| Keyword (BM25) | 0.600 | 0.453 | 0.800 / 0.600 |
+| Meaning (embeddings) | 0.500 | 0.325 | 0.600 / 0.425 |
+| Both together (Hybrid) | 0.600 | 0.417 | 0.800 / 0.553 |
+
+*Recall@5* = how many of the right passages are in the top 5. *MRR@5* = how high the first right passage is (1.0 = first place).
+For example on question Q05, keyword search and Hybrid put the right document first; the meaning search put it second.
+**Graph** (links between Contract Act sections 70, 73, 74, 75 and judgments that mention them; 13 records chosen, 5 of them with links, 66 links in total, 35 of the mentions name the Act explicitly and 25 are inferred from the document):
+for the three graph questions (Q01, Q03, Q09) the averages were the same with links off and on (Recall@5 1.000, MRR@5 0.611). Our safe rule (links may only fill places 4-5) changed nothing here;
+a version where the graph competes equally with search was clearly worse (Q01 fell to 0.00/0.00 and Q03's MRR to 0.20), which is why the safe rule exists.
+
+### 4.3 The reranker (Task 3)
+- **Data:** 83 question-passage pairs, all checked by me. The AI drafted 87; I **dropped 4 and flipped the label of 5**. Pairs are in `data_checked/reranker_pairs.jsonl` (the exact number of hard negatives is in `artifacts/task3/dataset_report.json`).
+- **Two versions, one difference:** *pointwise* (judge each passage alone) vs *pairwise* (learn "A should be above B" for the same question). Everything else is identical. This is the ablation.
+- **Choice:** the held-out validation chose *pointwise*. Then both models were frozen and tested once on the ten public questions.
+
+| Order of the top 20 | Recall@5 | MRR@5 | 25% rule |
+|---|---|---|---|
+| Hybrid as it came | 0.600 | 0.417 | 0.800 / 0.553 |
 | Pointwise reranker | 0.500 | 0.420 | 0.800 / 0.620 |
 | Pairwise reranker | 0.500 | 0.420 | 0.800 / 0.603 |
 
-The rerankers did not raise Recall@5 and changed MRR@5 by less than 0.01 at the strict 50% rule; the small gain appears only in the 25%-overlap sensitivity column.
-With so few pairs and validation questions this is within noise. I report it as a neutral result.
+**Honest reading:** the rerankers did **not** improve Recall@5 (0.600 to 0.500) and MRR@5 moved by only 0.003. With so few training pairs and so few validation questions this is within noise.
+For Q05 the right document was already first for all three (rank 1, 1, 1).
 
-**Task 4 claim checker.** 9 of 9 supplied claims decided as expected (3 of 3 supported accepted, 0 of 6 unsupported accepted); 13 of 14 extra paraphrases I wrote afterwards were right at first
-and the one miss ("According to the reply, ...") was a safe `needs_review` that I then fixed.
+### 4.4 Review and meetings (Task 4)
+- **Claim checker:** all 9 supplied claims were decided as expected (3 supported accepted, 0 of the 6 unsupported ones accepted; one claim cites another client's file and is blocked without opening it).
+  The same sentence "INR 480,000 was paid on 28 March 2026" is *supported* with the original reply and *unsupported* with the corrected reply (it says 30 March).
+  I also wrote 14 new differently-worded claims after building the rules: 13 were right at first, the miss was a safe "needs review" and I fixed the parser.
+- **Petition's missing date** is stored as `state = "missing"`, `value = None`, `display = "missing"`, with the petition's own sentence "does not state the date" as evidence.
+- **Meeting model** (DistilBERT, 12 roles, 337 test sentences):
 
-**Task 4 meeting model** (Colab T4, `distilbert-base-uncased`, context window 350 characters left + 150 right, 192-token limit, nothing truncated).
-
-| | public macro-F1 | public accuracy |
+| | macro-F1 | accuracy |
 |---|---|---|
-| Initial (random 12-way head) | 0.0115 | 0.0356 |
-| Fine-tuned (learning rate 6e-5, best epoch 3, dev macro-F1 0.8376) | 0.8264 | 0.8131 |
+| Before training (random 12-way head) | 0.0115 | 0.0356 |
+| After fine-tuning (learning rate 6e-5, best epoch 3) | **0.8264** | **0.8131** |
 
-Learning rates 3e-5 and 6e-5 were compared on the dev set only (best dev macro-F1 0.8257 vs 0.8376). Strongest roles: LEGAL_REFERENCE 1.00, OPEN_QUESTION 0.94, SCHEDULED_EVENT 0.94, DEADLINE 0.94, LEGAL_INTERPRETATION 0.93.
-Weakest: DOCUMENT_STATUS F1 0.55 (recall 0.38), OTHER 0.61, FACT 0.65, DECISION 0.69.
+macro-F1 gives all 12 roles the same weight. Two learning rates (3e-5 and 6e-5) were compared on the dev set only (best dev macro-F1 0.8257 vs 0.8376).
+Best roles: legal references 1.00, open questions 0.94, scheduled events 0.94, deadlines 0.94. Weakest: document status 0.55, other 0.61, facts 0.65.
+- **Minutes for Client A:** an action with no owner is shown as "not stated (explicitly unassigned in the meeting)"; a missing deadline as "not stated (explicitly none agreed)";
+  the table update that depends on bank papers keeps "after the bank material arrives" as a dependency.
 
-**Task 5 optimisation.** Operation timed: Hybrid top-20 retrieval with filters plus reranker feature extraction, the ten public questions, full library (1,000,000 words),
-50 requests per row, one process, no GPU, Intel CPU with 12 logical cores and 15.7 GiB RAM, Dense = all-MiniLM-L6-v2. Unit: milliseconds per request.
+### 4.5 Dependability and speed (Task 5)
+- **22 of 22 scenario checks pass:** duplicate recognised; corrected reply gives **30 March 2026**; the old pinned link `vaidh://matter-a/matter-a-response@v1#p1:308-361` still shows **28 March 2026** plus "newer copy exists";
+  Client B's invoice answer uses only B's files (INR 160,000 paid on 7 April 2026, nothing from A); B cannot read A's transcript, minutes or saved results; a damaged PDF gives `FILE_UNREADABLE` and a missing model gives `MODEL_UNAVAILABLE` with a limited, non-invented result.
+- **One speed-up.** Slow step found by measuring: the "meaning" score of a question was computed three times per request. The change computes it once.
+  Operation timed: *Hybrid top-20 search + reranker features, 10 public questions, full library, 50 requests per row, 1 process, CPU only.*
 
-| Configuration | mean | median |
+| Version | mean (ms) | median (ms) |
 |---|---|---|
-| A baseline (query vectors computed three times per request) | 142.81 | 126.91 |
-| B change: compute each question's vectors once per request (new questions) | 57.09 | 55.52 |
-| C same change, repeated questions (cache hits) | 11.99 | 8.12 |
+| A - before | 142.81 | 126.91 |
+| B - after, new questions | 57.09 | 55.52 (2.29 times faster) |
+| C - after, same question again (cache) | 11.99 | 8.12 (15.63 times faster) |
 
-Median speed-up B vs A: 2.29x, C vs A: 15.63x. Rankings and features are identical, Recall@5 / MRR@5 unchanged (0.600 / 0.417). Process memory 112 MiB before the index and 621 MiB after the runs;
-the cache itself holds 0.41 MiB; a client switch reuses nothing. C is a cache, so it only helps when the same question repeats; B is the real saving. Peak-RAM is not available on Windows without `psutil`.
+Results are identical (same rankings, same features, Recall@5 0.600, MRR@5 0.417). Memory: 112 MiB before the index, about 621 MiB after the runs; the cache itself uses 0.41 MiB; a client switch reuses nothing.
+C is only a cache (it helps when the same question repeats); B is the real saving.
 
-## 11. Unfinished work and known problems
+## 5. What is not perfect (unfinished work and known problems)
 
-- **Meeting minutes depend on the predicted roles.** On Client A's meeting 29 of 45 predicted roles agree with the supplied labels (public-set accuracy is higher, 0.813).
-  Confident mistakes: the two sentences that state the original and corrected payment dates are predicted DEADLINE (confidence 1.00), the sentence "We have not agreed to send a demand letter ..." is predicted OTHER (0.54),
-  so that decision is missing from the minutes (check `artifacts/task4/matter-a/minutes.md` for how the proposal is then shown), and several instruction or process sentences are predicted DECISION or ACTION_ITEM. The minutes list such cases under `warnings`; a person must read them. I did not hand-edit predictions.
-- **Hindi OCR identifiers.** Tesseract read `OCR-2026-004` as `000२-2026-004` in my first test environment and as `0(7९-2026-004` on my Windows machine (the output depends on the Tesseract build); page-level CER stayed about 1.3%, so CER alone hid it.
-  `vaidh/ocrcheck.py` detects lost reference IDs and repairs them from a second English-only OCR pass; it only handles IDs shaped LETTERS-YYYY-NNN.
-- **Graph.** In my first offline run a graph link pushed the only correct passage out of the top five on Q01; I kept the guarded-slot rule (top 3 never touched) but this is a design choice, not a proven improvement. **[FILL: what happened in the final neural run]**
-- **Passage vs document scores.** Several reference passages straddle two chunks, so each half fails the 50% overlap rule; document-level scores are higher. Overlapping chunks would help but change Task 1's chunking.
-- **Reranker.** A 9-feature linear scorer over fixed embeddings: it cannot read the passage, only re-weight retrieval evidence. It can never recover a passage that is outside Hybrid's top 20. Validation had very few questions.
-- **Claim checker.** The rules were written after reading the nine supplied claims, so 9/9 is optimistic; anything outside "<party> says/states ... amount/date" wording falls back to `needs_review`.
-- **Payments.** One payment per document, INR amounts, English sentences. Multiple instalments are not added up.
-- **Client separation is software scoping, not security.** No login, no encryption. Anyone who can read the `store/` folder can read every client's files.
-- Client A's transcript contains no cancelled or revised decision; those code paths are tested on synthetic transcripts only.
+- **Minutes depend on predicted roles, and the model makes mistakes.** On Client A's meeting 29 of 45 sentences got the same role as the supplied labels. Examples: the two sentences giving the payment dates were called *deadlines* (with confidence 1.00);
+  "We have not agreed to send a demand letter..." was called *other* (0.54), so that decision is missing from the minutes; some instruction sentences were called decisions or actions. The minutes list such doubts under `warnings`; a person must read them.
+- **Meaning search was weaker than keyword search here.** The embedding model is a small general one, and legal questions share exact words and section numbers with their sources. Hybrid did not beat keyword search on MRR.
+- **Passage scores are lower than document scores.** Some right passages are split across two chunks; each half fails the 50% overlap rule. That is why a 25% column is shown. Overlapping chunks would help but would change Task 1.
+- **The reranker gave no gain** (section 4.3). It re-weights nine retrieval features and cannot read the text; it can never rescue a passage that is outside the top 20.
+- **The graph gave no gain** in the final run (section 4.2).
+- **OCR can hide a wrong ID** behind a low error rate; the repair only handles IDs shaped like `LETTERS-YEAR-NUMBER`.
+- **The claim checker's rules were written after I saw the nine claims**, so 9/9 is optimistic; unusual wording becomes "needs review". Payment extraction assumes one payment per document, INR amounts and English sentences.
+- **NER** (amounts, dates, laws, IDs, organisations) scored F1 1.0 on 63 entities I wrote by hand, but the rules were built on the same documents, so this is optimistic.
+- **Client separation is software scoping, not security:** no login, no encryption. Anyone who can read the `store/` folder can read every client's files.
+- **Client A's meeting contains no cancelled or revised decision,** so that code is tested on made-up transcripts only.
+- **Peak memory** is not reported on Windows without `psutil`.
 
-## 12. Assumptions and decisions
+## 6. How to run it
 
-- Offsets for client PDFs are zero-based code points into our canonical page text (NFKC words, newline between lines); corpus offsets are into the supplied text.
-- Retrieval metrics match a retrieved passage to a reference iff same document and text version and character overlap is at least 50% of the shorter span. A 25% column is shown only as a sensitivity check.
-- A filter on a field that a record lacks excludes the record; no filter never excludes anything (so a statute with no court is still found when no court is chosen).
-- Hybrid = reciprocal rank fusion (k = 60) of the Sparse and Dense top-100 lists. Graph passages may only fill positions 4-5 and obey the same filters.
-- A corrected copy = at least 85% similar text and shared reference IDs inside one client folder. The first copy stays current until the user selects another; the old copy and its links remain.
-- Cache keys contain the client scope, the exact file bytes and (for minutes) the model hash, so a corrected file or another client never reuses an answer.
-- Public evaluation questions and passages were never used for training or tuning; the leakage guards in `vaidh/rerank.py` check this automatically.
+### 6.1 What you need
+- Python 3.11 (I used 3.11.9). Tested on Windows; written to work on Linux/macOS too.
+- **Tesseract OCR with Hindi data**, on `PATH`. Windows: UB-Mannheim installer, tick "Hindi", check with `tesseract --list-langs` (must show `hin`). Ubuntu: `sudo apt install tesseract-ocr tesseract-ocr-hin`. macOS: `brew install tesseract tesseract-lang`.
+- Internet **once** to download `sentence-transformers/all-MiniLM-L6-v2` (about 90 MB), and `distilbert-base-uncased` (about 260 MB) only if you retrain the meeting model. No API key, no account.
+- Hardware: a normal laptop is enough. A GPU is optional (I used a free Colab T4 only to train the meeting model, about 66 seconds per epoch, 11 epochs in total).
 
+### 6.2 Install
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt       # optional: pip install psutil
+$env:PYTHONUTF8=1                     # Windows: needed so JSON/Hindi text is read and written as UTF-8
+```
+If you see `UnicodeDecodeError ... 0x97`, run `python scripts/fix_encoding.py` once (it adds `encoding="utf-8"`, keeps `.bak` backups, safe to repeat), delete the affected file under `artifacts/` and rerun its script.
+
+### 6.3 Put the data pack in place (not included in the ZIP)
+Unzip it so that `Applied_AI_Student_Pack/data/...` sits next to this README, or set `$env:VAIDH_PACK="C:\path\to\Applied_AI_Student_Pack"` (Linux/macOS: `export VAIDH_PACK=...`).
+
+### 6.4 Run everything, in this order
+| Step | Command | Time on my laptop | Writes |
+|---|---|---|---|
+| Tests | `pytest -q tests` | about 2.5 minutes | - |
+| Task 1 | `python scripts/task1_run.py`, then `python scripts/task1_ocr_identifiers.py` | short | `artifacts/task1/` |
+| Task 2 (builds the indexes) | `python scripts/task2_eval.py` | indexes build in about 22 s (neural, first run downloads the model) | `artifacts/task2/` |
+| Check the relevance pairs | `python scripts/task3_review.py` | manual: you read each pair | `data_checked/reranker_pairs.jsonl` |
+| Train + freeze both rerankers | `python scripts/task3_train.py` | short | `artifacts/task3/models/` |
+| Reranker test on public questions | `python scripts/task3_eval_public.py` | short | `artifacts/task3/results.md` |
+| Meeting model | `python scripts/train_meeting.py` | about 12 min on a Colab T4 | `artifacts/meeting/` |
+| Task 4 | `python scripts/task4_review.py`, then `python scripts/task4_minutes.py` | short | `artifacts/task4/` |
+| Task 5 | `python scripts/task5_dependability.py`, then `python scripts/task5_measure.py --passes 5 --scaling` | short | `artifacts/task5/` |
+| Facts for the written answers | `python scripts/answer_helpers.py all` | seconds | `artifacts/answer_facts.md` |
+| Submission check | `python scripts/preflight_and_zip.py --run-tests` | about 3 minutes | - |
+
+("short" = not timed separately, seconds to a couple of minutes each.)
+
+### 6.5 Start the app
+```powershell
+streamlit run app.py
+```
+In the sidebar press **Load assignment demo files** (Client A: petition, reply v1, meeting. Client B: private note, response), then **Import corrected reply** to add `response_v2.pdf`.
+`$env:VAIDH_DENSE="lsa"; streamlit run app.py` forces an offline stand-in for the meaning search; the app shows a warning when it is active, and none of the numbers above use it.
+
+### 6.6 Reproduce the two rerankers, the ablation and the meeting model
+- `python scripts/task3_train.py` trains **pointwise** and **pairwise**, picks the regularisation strength of each on held-out case families (validation MRR@5), retrains both on all checked pairs and freezes them:
+  `artifacts/task3/models/reranker_pointwise.json`, `reranker_pairwise.json`, `FROZEN.json` (SHA-256 of both models and of the data).
+  `task3_eval_public.py` refuses to run if a model or the data changed after freezing. To rerun the ablation, rerun these two commands.
+- `python scripts/train_meeting.py` fine-tunes `distilbert-base-uncased` (smoke test: `--limit_meetings 6 --epochs 1 --lrs 5e-5 --out artifacts/meeting_smoke`).
+  The trained weights are about 260 MB and are **not in the ZIP**; rebuild them with this command (about 12 minutes on a free Colab T4; scores may differ slightly between runs).
+  Before/after scores, per-role precision/recall/F1, the training log and predictions are included in `artifacts/meeting/`.
+
+### 6.7 Reset the demo
+`python scripts/reset_demo.py` clears client folders, caches, diagnostics and the app workspace. It keeps the code, your checked pairs and the data pack. `--all` also deletes generated artifacts (it asks first).
+
+## 7. Code map
+
+| File | Purpose |
+|---|---|
+| `vaidh/pdfio.py`, `ner.py`, `ocrcheck.py` | text + OCR with word boxes, entity rules, ID check and repair after OCR |
+| `vaidh/registry.py`, `corpus.py` | document identity and versions, exact-offset passages |
+| `vaidh/search.py`, `answer.py`, `graph.py` | keyword / meaning / hybrid search, cited answers, law-section graph |
+| `vaidh/rerank.py` | checked-pair validation (leakage guards), features, the two scorers |
+| `vaidh/payments.py`, `claims.py` | payment fields and comparison, claim-vs-passage checker |
+| `vaidh/meeting_data.py`, `meeting_model.py`, `minutes.py` | meeting input format, model loading, minutes rules |
+| `vaidh/workspace.py`, `fastpath.py`, `sysinfo.py` | client scoping + cache + diagnostics, the speed-up, hardware/RAM helpers |
+| `app.py` | the Streamlit app |
+| `scripts/` | one script per task, plus `answer_helpers.py`, `preflight_and_zip.py`, `reset_demo.py`, `fix_encoding.py` |
+| `tests/` | unit, scenario and headless UI tests |
+| `docs/REPORT.pdf` | the two-page technical report |
+
+## 8. Decisions and assumptions (the "why")
+
+- **Rules before models where mistakes are costly.** Amounts, dates and IDs are found with simple rules so every match can be explained. Models are used only where rules cannot work (meeting roles, reranking).
+- **Never guess.** Missing date -> "missing". Unclear claim -> "needs review". Question the library cannot answer -> "insufficient". No owner in the meeting -> "not stated".
+- **Every value keeps its source** (document, page, character range, exact quote) so a person can check it.
+- **Matching rule for Recall/MRR:** a retrieved passage counts if it is from the same document and text version and overlaps at least 50% of the shorter of the two passages. The 25% column is only a sensitivity check, not the headline.
+- **Filters and missing data:** a filter on a field the record does not have excludes it; no filter never excludes (so a statute without a court is still found when no court is chosen). Filters are applied before ranking, so no method can bypass them.
+- **Hybrid** = reciprocal rank fusion (k = 60) of keyword and meaning rankings, because their scores are on different scales. **Graph passages** may only fill places 4-5 and obey the same filters.
+- **Corrected copy** = at least 85% similar text plus shared reference IDs inside one client folder. The first copy stays current until the user picks another; old copies and links remain.
+- **Cache safety:** cache keys contain the client, the exact file bytes and (for minutes) the model hash, so a corrected file or another client can never receive an old answer.
+- **No cheating on the public test:** public questions and their passages are never used for training; automatic guards in `vaidh/rerank.py` check this (train-split documents only, no 12-word overlap with any reference text, no look-alike questions, held-out families stay held out).
+- Character offsets for client PDFs are counted in our own cleaned page text (NFKC, one newline between lines); offsets for the library are counted in the supplied text.
+
+## 9. Reused libraries, models and AI help
+
+Libraries: PyMuPDF, pytesseract + Tesseract, NumPy, SciPy, scikit-learn, sentence-transformers, transformers, PyTorch, Streamlit, pytest.
+Pretrained models: `sentence-transformers/all-MiniLM-L6-v2` and `distilbert-base-uncased`. No external API is called.
+
+**AI help.** I used an AI assistant (Claude, Anthropic) heavily. It wrote most of the code, the tests and the documentation, and drafted the first 87 relevance pairs.
+I ran everything myself on my Windows laptop and on Google Colab. I read each drafted pair against its source passage (4 dropped, 5 flipped, 83 kept and marked as checked),
+trained the meeting model on Colab, fixed a Windows text-encoding problem, and wrote down the numbers in this README from my own runs.
+I studied the main modules (section 7) so that I can explain and reproduce the results. If new documents or questions are given in the interview, the frozen models and settings are used as they are; nothing is retrained.
+
+## 10. Small glossary
+
+- **OCR** - turning a picture of text (a scan) into real text. **CER** - character error rate of OCR (0 = perfect).
+- **Embedding / "meaning search"** - turning text into numbers so similar meanings are close. **BM25 / "keyword search"** - ranking by shared words.
+- **Hybrid / RRF** - combine two rankings by adding 1/(60 + rank) from each.
+- **Reranker** - a small model that re-orders the first search results. **Hard negative** - a passage that looks relevant (shares words) but does not answer the question.
+- **Pointwise vs pairwise** - training on single passages vs training on "A should rank above B" pairs.
+- **macro-F1** - the average F1 score over all roles, each role counted equally. **Recall@5 / MRR@5** - see section 4.2.
+- **Scope / client folder** - the selected client; everything private lives inside it.
