@@ -1,11 +1,28 @@
+# Python / env / caches
 .venv/
-artifacts\meeting_smoke\runs\lr_5e-05\model.safetensors
-artifacts\meeting_smoke\runs\lr_5e-05\vocab.txt
-artifacts\meeting_smoke\model\model.safetensors
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
 
-artifacts\meeting_smoke\runs\lr_5e-05\vocab.txt
+# Large model weights (GitHub 100 MB limit se bachne ke liye)
 *.safetensors
 *.pt
 *.bin
-.pytest_cache/
-__pycache__/
+*.pth
+
+# Smoke test & intermediate training runs
+artifacts/meeting_smoke/
+artifacts/meeting/runs/
+
+# App demo runtime state & temp caches
+store/
+artifacts/task2/index/
+
+# Supplied data pack (GitHub par upload nahi karna)
+Applied_AI_Student_Pack/
+
+# Zip backups & OS files
+*.zip
+.DS_Store
+Thumbs.db

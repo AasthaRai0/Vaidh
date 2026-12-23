@@ -59,10 +59,27 @@ CITE: vaidh/rerank.py fit (objective); scripts/task3_eval_public.py | artifacts/
 CITE: vaidh/claims.py ClaimChecker.check; vaidh/payments.py FieldValue | artifacts/task4/review/review_report.json -> claims.counterfactual, comparisons
 
 ## Q8  what changed after fine-tuning; context example; changed decision / unassigned / missing deadline
-  !! missing artifacts/meeting/meeting_eval.json - run: python scripts/train_meeting.py
+- public_eval: initial macro-F1 0.011 / acc 0.036  ->  fine-tuned macro-F1 0.826 / acc 0.813; chosen lr 6e-05; model distilbert-base-uncased
+    OTHER                 F1 0.00 -> 0.61  (n=34)
+    FACT                  F1 0.00 -> 0.65  (n=41)
+    LEGAL_REFERENCE       F1 0.00 -> 1.00  (n=16)
+    LEGAL_INTERPRETATION  F1 0.06 -> 0.93  (n=13)
+    DOCUMENT_STATUS       F1 0.00 -> 0.55  (n=16)
+    ACTION_ITEM           F1 0.00 -> 0.91  (n=58)
+    DECISION              F1 0.00 -> 0.69  (n=37)
+    RECOMMENDATION        F1 0.00 -> 0.87  (n=45)
+    OPEN_QUESTION         F1 0.00 -> 0.94  (n=24)
+    RISK                  F1 0.08 -> 0.90  (n=14)
+    SCHEDULED_EVENT       F1 0.00 -> 0.94  (n=16)
+    DEADLINE              F1 0.00 -> 0.94  (n=23)
+- context example S036: 'Could we send a demand letter tomorrow?'  gold=RECOMMENDATION  fine-tuned=RECOMMENDATION (1.00)  initial=RISK
+- context example S040: 'We have not agreed to send a demand letter, and no one is authorised by this meeting to send one.'  gold=DECISION  fine-tuned=OTHER (0.54)  initial=LEGAL_INTERPRETATION
 - context rule: vaidh/meeting_data.py format_input: left 350 + right 150 transcript characters around the span, target marked [[ speaker: span ]]
   e.g. S036 'Could we send a demand letter tomorrow?' (RECOMMENDATION) vs S040 'We have not agreed to send a demand letter.' (DECISION, negative): same words, role depends on the neighbours
-  !! missing artifacts/task4/matter-a/minutes.json - run: python scripts/task4_minutes.py
+- minutes roles from: model:C:\Vaidh\artifacts\meeting\model
+    S033: owner='not stated (explicitly unassigned in the meeting)', deadline='not stated (explicitly none agreed)', depends_on=None
+    S043: owner='Arjun', deadline='not stated (explicitly none agreed)', depends_on='after the bank material arrives'
+    changed decision: vaidh/minutes.py link_later (CANCEL_CUE/REVISE_CUE, unique best overlap, else warning); Client A has none -> shown with tests/test_task4.py::test_cancelled_and_revised_work (synthetic) - say so
 CITE: scripts/train_meeting.py; vaidh/meeting_data.py format_input; vaidh/minutes.py generate_minutes / link_later | artifacts/meeting/meeting_eval.json, predictions_*.jsonl, artifacts/task4/matter-a/minutes.json
 
 ## Q9  A's current reply date + old citation; B's invoice answer; enforcing code
